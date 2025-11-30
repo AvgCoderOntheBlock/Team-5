@@ -157,6 +157,105 @@ private:
 
         logger_->log("Request: " + method + " " + path);
 
+        // Handle POST requests
+        if (method == "POST") {
+            
+            // Only support the /echo endpoint
+            if (path != "/echo") {
+                send_error(client_fd, 404, "Not Found");
+                close(client_fd);
+                return;
+            }
+
+            // Header ends with \r\n\r\n in HTTP, split headers and body
+            size_t header_end = request.find("\r\n\r\n");
+            std::string headers, body;
+
+            if (header_end != std::string::npos) {
+                headers = request.substr(0, header_end);
+                // Ignore the \r\n\r\n sequence for the body
+                if (header_end + 4 < request.size()) {
+                    body = request.substr(header_end + 4);
+                }
+            } else {
+                headers = request;
+            }
+
+            // Find the Content Length header
+            int content_length = 0;
+            std::istringstream header_stream(headers);
+            std::string line;
+
+            while(std::getline(header_stream, line)) {
+                // remove carriage return character
+                if (!line.empty() && line.back() == '\r') {
+                    line.pop_back();
+                }
+
+                // Find the Content Length header
+                std::string label = "Content-Length:";
+                bool match = true;
+
+                if (line.size() < label.size()) {
+                    match = false;
+                } else {
+
+                    for(size_t i = 0; i < label.size(); i++) {
+                        if (std::tolower(line[i]) != std::tolower(label[i])) {
+                            match = false;
+                            break;
+                        }
+                    }
+                }
+
+                // Retrieve the content length value
+                if (match) {
+                    std::string length = line.substr(label.size());
+
+                    try {
+                        content_length = std::stoi(length);
+                    } catch (...) {
+                        send_error(client_fd, 400, "Bad Request");
+                        close(client_fd);
+                        return;
+                    }
+                    break;
+                }
+            }
+
+            if (content_length < 0) {
+                send_error(client_fd, 400, "Bad Request");
+                close(client_fd);
+                return;
+            }
+
+            // Read if body is bigger than buffer
+            while ((int)body.size() < content_length) {
+                ssize_t bytes_read = read(client_fd, buffer, sizeof(buffer));
+                
+                if (bytes_read <= 0)
+                {
+                    break; // issue with read or client
+                }
+
+                body.append(buffer, buffer + bytes_read);
+            }
+            
+            // Create echo response
+            std::ostringstream response;
+            response << "HTTP/1.1 200 OK\r\n";
+            response << "Content-Type: text/plain\r\n";
+            response << "Content-Length: " << content_length << "\r\n";
+            response << "Connection: close\r\n";
+            response << "\r\n";
+            response << body;
+
+            std::string response_str = response.str();
+            send(client_fd, response_str.c_str(), response_str.size(), 0);
+            close(client_fd);
+            return;
+        }
+
         // Handle GET and HEAD requests
         if (method == "GET" || method == "HEAD") {
             serve_file(client_fd, path, method == "HEAD");
