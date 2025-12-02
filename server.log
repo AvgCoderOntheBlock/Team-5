@@ -2534,3 +2534,63 @@
 [2025-12-02 09:34:31] Cache enabled: max 10 MB, max file 1024 KB
 [2025-12-02 09:34:31] HTTP server listening on port 8080
 [2025-12-02 09:34:31] HTTPS server listening on port 8443
+[2025-12-02 09:34:41] HTTP Request: GET /
+[2025-12-02 09:34:41] Cache store: ./www/index.html (2335 bytes)
+[2025-12-02 09:34:41] HTTP Request: GET /
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: HEAD /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: HEAD /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: HEAD /
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: HEAD /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: POST /echo
+[2025-12-02 09:34:41] HTTP Request: POST /echo
+[2025-12-02 09:34:41] HTTP Request: POST /notecho
+[2025-12-02 09:34:41] HTTP Request: GET /nonexistent.html
+[2025-12-02 09:34:41] HTTP Request: GET /..%2f..%2f..%2fetc/passwd
+[2025-12-02 09:34:41] HTTP Request: DELETE /index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTPS Request: GET /
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTPS Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTPS Request: POST /echo
+[2025-12-02 09:34:41] HTTPS Request: GET /nonexistent.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /index.html
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
+[2025-12-02 09:34:41] HTTP Request: GET /
+[2025-12-02 09:34:41] Cache hit: ./www/index.html
