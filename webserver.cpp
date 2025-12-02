@@ -1,6 +1,6 @@
 // webserver.cpp
 // A multithreaded HTTP/1.1 web server with thread pool, safe path handling,
-// and synchronized logging
+// synchronized logging, file caching, and HTTPS support
 
 #include <iostream>
 #include <string>
@@ -23,20 +23,35 @@
 #include <ctime>
 #include <iomanip>
 #include <map>
+#include <list>
+#include <openssl/ssl.h>
+#include <openssl/err.h>
 
 // Configuration constants
 constexpr int DEFAULT_PORT = 8080;
+constexpr int DEFAULT_SSL_PORT = 8443;
 constexpr int DEFAULT_THREADS = 8;
 constexpr int BACKLOG = 10;
 constexpr int MAX_QUEUE_SIZE = 100;
 constexpr int SOCKET_TIMEOUT_SEC = 5;
 
+// Cache configuration
+constexpr size_t DEFAULT_MAX_CACHE_SIZE = 10 * 1024 * 1024;  // 10 MB total cache
+constexpr size_t DEFAULT_MAX_FILE_SIZE = 1 * 1024 * 1024;    // 1 MB max per file
+
 // Global configuration
 struct Config {
     int port = DEFAULT_PORT;
+    int ssl_port = DEFAULT_SSL_PORT;
     std::string docroot = "./www";
     int num_threads = DEFAULT_THREADS;
     std::string logfile = "server.log";
+    std::string ssl_cert = "";
+    std::string ssl_key = "";
+    bool enable_ssl = false;
+    size_t max_cache_size = DEFAULT_MAX_CACHE_SIZE;
+    size_t max_file_size = DEFAULT_MAX_FILE_SIZE;
+    bool enable_cache = true;
 };
 
 // Thread-safe logger
@@ -68,6 +83,116 @@ public:
         // Also print to console
         std::cout << "[" << std::put_time(&tm, "%Y-%m-%d %H:%M:%S") << "] "
                   << message << std::endl;
+    }
+};
+
+// Cached file entry
+struct CacheEntry {
+    std::string content;
+    std::string content_type;
+    time_t mtime;           // File modification time for invalidation
+    size_t size;
+};
+
+// Thread-safe LRU File Cache
+class FileCache {
+private:
+    size_t max_cache_size_;
+    size_t max_file_size_;
+    size_t current_size_;
+    
+    // LRU list: front = most recently used, back = least recently used
+    std::list<std::string> lru_list_;
+    
+    // Map from path to (cache entry, iterator into lru_list)
+    std::map<std::string, std::pair<CacheEntry, std::list<std::string>::iterator>> cache_;
+    
+    std::mutex mutex_;
+    Logger* logger_;
+
+    void evict_if_needed(size_t needed_space) {
+        while (current_size_ + needed_space > max_cache_size_ && !lru_list_.empty()) {
+            // Evict least recently used
+            std::string& lru_path = lru_list_.back();
+            auto it = cache_.find(lru_path);
+            if (it != cache_.end()) {
+                current_size_ -= it->second.first.size;
+                logger_->log("Cache evict: " + lru_path);
+                cache_.erase(it);
+            }
+            lru_list_.pop_back();
+        }
+    }
+
+public:
+    FileCache(size_t max_cache_size, size_t max_file_size, Logger* logger)
+        : max_cache_size_(max_cache_size), max_file_size_(max_file_size),
+          current_size_(0), logger_(logger) {}
+
+    // Try to get file from cache. Returns true if found and valid.
+    bool get(const std::string& path, time_t current_mtime, CacheEntry& entry) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        
+        auto it = cache_.find(path);
+        if (it == cache_.end()) {
+            return false;  // Not in cache
+        }
+        
+        // Check if file was modified
+        if (it->second.first.mtime != current_mtime) {
+            // File changed, invalidate cache entry
+            current_size_ -= it->second.first.size;
+            lru_list_.erase(it->second.second);
+            cache_.erase(it);
+            logger_->log("Cache invalidate (modified): " + path);
+            return false;
+        }
+        
+        // Cache hit - move to front of LRU list
+        lru_list_.erase(it->second.second);
+        lru_list_.push_front(path);
+        it->second.second = lru_list_.begin();
+        
+        entry = it->second.first;
+        logger_->log("Cache hit: " + path);
+        return true;
+    }
+
+    // Add file to cache
+    void put(const std::string& path, const CacheEntry& entry) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        
+        // Don't cache files that are too large
+        if (entry.size > max_file_size_) {
+            logger_->log("Cache skip (too large): " + path);
+            return;
+        }
+        
+        // Remove existing entry if present
+        auto it = cache_.find(path);
+        if (it != cache_.end()) {
+            current_size_ -= it->second.first.size;
+            lru_list_.erase(it->second.second);
+            cache_.erase(it);
+        }
+        
+        // Evict if necessary
+        evict_if_needed(entry.size);
+        
+        // Insert new entry
+        lru_list_.push_front(path);
+        cache_[path] = std::make_pair(entry, lru_list_.begin());
+        current_size_ += entry.size;
+        
+        logger_->log("Cache store: " + path + " (" + std::to_string(entry.size) + " bytes)");
+    }
+
+    size_t size() const {
+        return current_size_;
+    }
+
+    size_t count() const {
+        return cache_.size();
     }
 };
 
@@ -109,41 +234,69 @@ public:
     }
 };
 
+// Connection info passed to thread pool
+struct Connection {
+    int fd;
+    SSL* ssl;  // nullptr for non-SSL connections
+    bool is_ssl;
+};
+
 // Thread pool
 class ThreadPool {
 private:
     std::vector<std::thread> threads_;
-    BoundedBlockingQueue<int> queue_;
+    BoundedBlockingQueue<Connection> queue_;
     std::atomic<bool> stop_;
     Config config_;
     Logger* logger_;
+    FileCache* cache_;
+
+    // Read from connection (handles both SSL and plain)
+    ssize_t conn_read(Connection& conn, char* buffer, size_t len) {
+        if (conn.is_ssl && conn.ssl) {
+            return SSL_read(conn.ssl, buffer, len);
+        }
+        return read(conn.fd, buffer, len);
+    }
+
+    // Write to connection (handles both SSL and plain)
+    ssize_t conn_write(Connection& conn, const char* buffer, size_t len) {
+        if (conn.is_ssl && conn.ssl) {
+            return SSL_write(conn.ssl, buffer, len);
+        }
+        return send(conn.fd, buffer, len, 0);
+    }
 
     void worker_thread() {
         while (!stop_) {
-            int client_fd = -1;
-            if (queue_.pop(client_fd)) {
-                if (client_fd == -1) {
+            Connection conn;
+            conn.fd = -1;
+            conn.ssl = nullptr;
+            conn.is_ssl = false;
+            
+            if (queue_.pop(conn)) {
+                if (conn.fd == -1) {
                     // Shutdown signal
                     break;
                 }
-                handle_client(client_fd);
+                handle_client(conn);
             }
         }
     }
 
-    void handle_client(int client_fd) {
+    void handle_client(Connection& conn) {
         // Set socket timeout
         struct timeval timeout;
         timeout.tv_sec = SOCKET_TIMEOUT_SEC;
         timeout.tv_usec = 0;
-        setsockopt(client_fd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
-        setsockopt(client_fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
+        setsockopt(conn.fd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
+        setsockopt(conn.fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
 
         char buffer[4096] = {0};
-        ssize_t bytes_read = read(client_fd, buffer, sizeof(buffer) - 1);
+        ssize_t bytes_read = conn_read(conn, buffer, sizeof(buffer) - 1);
         
         if (bytes_read <= 0) {
-            close(client_fd);
+            cleanup_connection(conn);
             return;
         }
 
@@ -155,15 +308,16 @@ private:
         std::string method, path, version;
         request_stream >> method >> path >> version;
 
-        logger_->log("Request: " + method + " " + path);
+        std::string protocol = conn.is_ssl ? "HTTPS" : "HTTP";
+        logger_->log(protocol + " Request: " + method + " " + path);
 
         // Handle POST requests
         if (method == "POST") {
             
             // Only support the /echo endpoint
             if (path != "/echo") {
-                send_error(client_fd, 404, "Not Found");
-                close(client_fd);
+                send_error(conn, 404, "Not Found");
+                cleanup_connection(conn);
                 return;
             }
 
@@ -215,8 +369,8 @@ private:
                     try {
                         content_length = std::stoi(length);
                     } catch (...) {
-                        send_error(client_fd, 400, "Bad Request");
-                        close(client_fd);
+                        send_error(conn, 400, "Bad Request");
+                        cleanup_connection(conn);
                         return;
                     }
                     break;
@@ -224,14 +378,14 @@ private:
             }
 
             if (content_length < 0) {
-                send_error(client_fd, 400, "Bad Request");
-                close(client_fd);
+                send_error(conn, 400, "Bad Request");
+                cleanup_connection(conn);
                 return;
             }
 
             // Read if body is bigger than buffer
             while ((int)body.size() < content_length) {
-                ssize_t bytes_read = read(client_fd, buffer, sizeof(buffer));
+                ssize_t bytes_read = conn_read(conn, buffer, sizeof(buffer));
                 
                 if (bytes_read <= 0)
                 {
@@ -251,22 +405,30 @@ private:
             response << body;
 
             std::string response_str = response.str();
-            send(client_fd, response_str.c_str(), response_str.size(), 0);
-            close(client_fd);
+            conn_write(conn, response_str.c_str(), response_str.size());
+            cleanup_connection(conn);
             return;
         }
 
         // Handle GET and HEAD requests
         if (method == "GET" || method == "HEAD") {
-            serve_file(client_fd, path, method == "HEAD");
+            serve_file(conn, path, method == "HEAD");
         } else {
-            send_error(client_fd, 501, "Not Implemented");
+            send_error(conn, 501, "Not Implemented");
         }
 
-        close(client_fd);
+        cleanup_connection(conn);
     }
 
-    void serve_file(int client_fd, const std::string& request_path, bool head_only) {
+    void cleanup_connection(Connection& conn) {
+        if (conn.ssl) {
+            SSL_shutdown(conn.ssl);
+            SSL_free(conn.ssl);
+        }
+        close(conn.fd);
+    }
+
+    void serve_file(Connection& conn, const std::string& request_path, bool head_only) {
         // Normalize path
         std::string path = request_path;
         if (path == "/") {
@@ -276,7 +438,7 @@ private:
         // Prevent directory traversal
         std::string safe_path = sanitize_path(path);
         if (safe_path.empty()) {
-            send_error(client_fd, 403, "Forbidden");
+            send_error(conn, 403, "Forbidden");
             return;
         }
 
@@ -285,24 +447,49 @@ private:
         // Check if file exists
         struct stat file_stat;
         if (stat(full_path.c_str(), &file_stat) != 0 || !S_ISREG(file_stat.st_mode)) {
-            send_error(client_fd, 404, "Not Found");
+            send_error(conn, 404, "Not Found");
             return;
         }
 
-        // Determine Content-Type
-        std::string content_type = get_content_type(full_path);
+        // Try to get from cache first
+        CacheEntry cache_entry;
+        bool from_cache = false;
 
-        // Read file if not HEAD request
+        if (config_.enable_cache && cache_) {
+            from_cache = cache_->get(full_path, file_stat.st_mtime, cache_entry);
+        }
+
         std::string content;
+        std::string content_type;
+        
+        if (from_cache) {
+            content = cache_entry.content;
+            content_type = cache_entry.content_type;
+        } else {
+            // Determine Content-Type
+            content_type = get_content_type(full_path);
+
+            // Read file if not HEAD request
         if (!head_only) {
             std::ifstream file(full_path, std::ios::binary);
             if (!file) {
-                send_error(client_fd, 500, "Internal Server Error");
+                    send_error(conn, 500, "Internal Server Error");
                 return;
             }
             std::ostringstream oss;
             oss << file.rdbuf();
             content = oss.str();
+                
+                // Store in cache
+                if (config_.enable_cache && cache_) {
+                    CacheEntry new_entry;
+                    new_entry.content = content;
+                    new_entry.content_type = content_type;
+                    new_entry.mtime = file_stat.st_mtime;
+                    new_entry.size = content.size();
+                    cache_->put(full_path, new_entry);
+                }
+            }
         }
 
         // Send HTTP response
@@ -318,7 +505,7 @@ private:
         }
 
         std::string response_str = response.str();
-        send(client_fd, response_str.c_str(), response_str.size(), 0);
+        conn_write(conn, response_str.c_str(), response_str.size());
     }
 
     std::string sanitize_path(const std::string& path) {
@@ -338,7 +525,7 @@ private:
         }
 
         // Prevent absolute paths
-        if (clean_path.front() == '/') {
+        if (!clean_path.empty() && clean_path.front() == '/') {
             return "";
         }
 
@@ -368,13 +555,17 @@ private:
             {"txt", "text/plain"},
             {"pdf", "application/pdf"},
             {"xml", "application/xml"},
+            {"ico", "image/x-icon"},
+            {"woff", "font/woff"},
+            {"woff2", "font/woff2"},
+            {"ttf", "font/ttf"},
         };
 
         auto it = content_types.find(extension);
         return (it != content_types.end()) ? it->second : "application/octet-stream";
     }
 
-    void send_error(int client_fd, int code, const std::string& message) {
+    void send_error(Connection& conn, int code, const std::string& message) {
         std::ostringstream response;
         response << "HTTP/1.1 " << code << " " << message << "\r\n";
         response << "Content-Type: text/plain\r\n";
@@ -384,12 +575,12 @@ private:
         response << message;
 
         std::string response_str = response.str();
-        send(client_fd, response_str.c_str(), response_str.size(), 0);
+        conn_write(conn, response_str.c_str(), response_str.size());
     }
 
 public:
-    ThreadPool(const Config& config, Logger* logger) 
-        : queue_(MAX_QUEUE_SIZE), stop_(false), config_(config), logger_(logger) {
+    ThreadPool(const Config& config, Logger* logger, FileCache* cache) 
+        : queue_(MAX_QUEUE_SIZE), stop_(false), config_(config), logger_(logger), cache_(cache) {
         for (int i = 0; i < config.num_threads; ++i) {
             threads_.emplace_back(&ThreadPool::worker_thread, this);
         }
@@ -399,7 +590,10 @@ public:
         stop_ = true;
         // Wake up all threads
         for (size_t i = 0; i < threads_.size(); ++i) {
-            int dummy = -1;
+            Connection dummy;
+            dummy.fd = -1;
+            dummy.ssl = nullptr;
+            dummy.is_ssl = false;
             queue_.push(dummy);
         }
         for (auto& thread : threads_) {
@@ -409,51 +603,114 @@ public:
         }
     }
 
-    bool submit(int client_fd) {
+    bool submit(const Connection& conn) {
         if (queue_.size() >= MAX_QUEUE_SIZE) {
             return false; // Queue full - backpressure
         }
-        return queue_.push(client_fd);
+        return queue_.push(conn);
     }
 };
+
+// Initialize OpenSSL
+void init_openssl() {
+    SSL_load_error_strings();
+    OpenSSL_add_ssl_algorithms();
+}
+
+// Cleanup OpenSSL
+void cleanup_openssl() {
+    EVP_cleanup();
+}
+
+// Create SSL context
+SSL_CTX* create_ssl_context() {
+    const SSL_METHOD* method = TLS_server_method();
+    SSL_CTX* ctx = SSL_CTX_new(method);
+    
+    if (!ctx) {
+        ERR_print_errors_fp(stderr);
+        return nullptr;
+    }
+    
+    return ctx;
+}
+
+// Configure SSL context with certificate and key
+bool configure_ssl_context(SSL_CTX* ctx, const std::string& cert_file, const std::string& key_file) {
+    if (SSL_CTX_use_certificate_file(ctx, cert_file.c_str(), SSL_FILETYPE_PEM) <= 0) {
+        ERR_print_errors_fp(stderr);
+        return false;
+    }
+    
+    if (SSL_CTX_use_PrivateKey_file(ctx, key_file.c_str(), SSL_FILETYPE_PEM) <= 0) {
+        ERR_print_errors_fp(stderr);
+        return false;
+    }
+    
+    // Verify private key matches certificate
+    if (!SSL_CTX_check_private_key(ctx)) {
+        std::cerr << "Private key does not match the public certificate" << std::endl;
+        return false;
+    }
+    
+    return true;
+}
 
 // Parse command-line arguments
 Config parse_args(int argc, char* argv[]) {
     Config config;
     
-    for (int i = 1; i < argc; i += 2) {
-        if (i + 1 >= argc) break;
-        
+    for (int i = 1; i < argc; i++) {
         std::string arg = argv[i];
-        std::string value = argv[i + 1];
         
-        if (arg == "--port") {
-            config.port = std::stoi(value);
-        } else if (arg == "--docroot") {
-            config.docroot = value;
-        } else if (arg == "--threads") {
-            config.num_threads = std::stoi(value);
-        } else if (arg == "--log") {
-            config.logfile = value;
+        if (arg == "--port" && i + 1 < argc) {
+            config.port = std::stoi(argv[++i]);
+        } else if (arg == "--ssl-port" && i + 1 < argc) {
+            config.ssl_port = std::stoi(argv[++i]);
+        } else if (arg == "--docroot" && i + 1 < argc) {
+            config.docroot = argv[++i];
+        } else if (arg == "--threads" && i + 1 < argc) {
+            config.num_threads = std::stoi(argv[++i]);
+        } else if (arg == "--log" && i + 1 < argc) {
+            config.logfile = argv[++i];
+        } else if (arg == "--ssl-cert" && i + 1 < argc) {
+            config.ssl_cert = argv[++i];
+            config.enable_ssl = true;
+        } else if (arg == "--ssl-key" && i + 1 < argc) {
+            config.ssl_key = argv[++i];
+        } else if (arg == "--max-cache-size" && i + 1 < argc) {
+            config.max_cache_size = std::stoul(argv[++i]);
+        } else if (arg == "--max-file-size" && i + 1 < argc) {
+            config.max_file_size = std::stoul(argv[++i]);
+        } else if (arg == "--no-cache") {
+            config.enable_cache = false;
+        } else if (arg == "--help" || arg == "-h") {
+            std::cout << "Usage: webserver [options]\n"
+                      << "Options:\n"
+                      << "  --port <number>        HTTP port (default: 8080)\n"
+                      << "  --ssl-port <number>    HTTPS port (default: 8443)\n"
+                      << "  --docroot <path>       Document root (default: ./www)\n"
+                      << "  --threads <number>     Worker threads (default: 8)\n"
+                      << "  --log <filename>       Log file (default: server.log)\n"
+                      << "  --ssl-cert <path>      SSL certificate file (enables HTTPS)\n"
+                      << "  --ssl-key <path>       SSL private key file\n"
+                      << "  --max-cache-size <bytes>  Max cache size (default: 10MB)\n"
+                      << "  --max-file-size <bytes>   Max file size to cache (default: 1MB)\n"
+                      << "  --no-cache             Disable file caching\n"
+                      << "  --help, -h             Show this help\n";
+            exit(0);
         }
     }
     
     return config;
 }
 
-int main(int argc, char* argv[]) {
-    Config config = parse_args(argc, argv);
-    
-    Logger logger(config.logfile);
-    logger.log("Starting web server on port " + std::to_string(config.port));
-    logger.log("Document root: " + config.docroot);
-    logger.log("Threads: " + std::to_string(config.num_threads));
-
-    // Create socket
+// Create and bind a server socket
+int create_server_socket(int port) {
     int server_fd = socket(AF_INET, SOCK_STREAM, 0);
     if (server_fd == -1) {
         perror("socket failed");
-        exit(EXIT_FAILURE);
+        return -1;
     }
 
     // Allow address reuse
@@ -461,46 +718,50 @@ int main(int argc, char* argv[]) {
     if (setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
         perror("setsockopt failed");
         close(server_fd);
-        exit(EXIT_FAILURE);
+        return -1;
     }
 
     // Bind to port
     struct sockaddr_in address;
     address.sin_family = AF_INET;
     address.sin_addr.s_addr = INADDR_ANY;
-    address.sin_port = htons(config.port);
+    address.sin_port = htons(port);
 
     if (bind(server_fd, (struct sockaddr*)&address, sizeof(address)) < 0) {
         perror("bind failed");
         close(server_fd);
-        exit(EXIT_FAILURE);
+        return -1;
     }
 
     // Listen for connections
     if (listen(server_fd, BACKLOG) < 0) {
         perror("listen failed");
         close(server_fd);
-        exit(EXIT_FAILURE);
+        return -1;
     }
 
-    logger.log("Server listening on port " + std::to_string(config.port));
+    return server_fd;
+}
 
-    // Create thread pool
-    ThreadPool pool(config, &logger);
-
-    // Accept connections
+// Accept thread for HTTP connections
+void http_accept_thread(int server_fd, ThreadPool* pool, Logger* logger) {
     while (true) {
         struct sockaddr_in client_address;
         socklen_t addrlen = sizeof(client_address);
         
         int client_fd = accept(server_fd, (struct sockaddr*)&client_address, &addrlen);
         if (client_fd < 0) {
-            perror("accept failed");
+            perror("HTTP accept failed");
             continue;
         }
 
+        Connection conn;
+        conn.fd = client_fd;
+        conn.ssl = nullptr;
+        conn.is_ssl = false;
+
         // Submit to thread pool
-        if (!pool.submit(client_fd)) {
+        if (!pool->submit(conn)) {
             // Queue full - send 503 Service Unavailable
             std::string error_response = 
                 "HTTP/1.1 503 Service Unavailable\r\n"
@@ -508,14 +769,160 @@ int main(int argc, char* argv[]) {
                 "Content-Length: 19\r\n"
                 "Connection: close\r\n"
                 "\r\n"
-                "Service Unavailable\n";
+                "Service Unavailable";
             send(client_fd, error_response.c_str(), error_response.size(), 0);
             close(client_fd);
-            logger.log("Queue full - rejected connection");
+            logger->log("HTTP queue full - rejected connection");
         }
     }
-
-    close(server_fd);
-    return 0;
 }
 
+// Accept thread for HTTPS connections
+void https_accept_thread(int server_fd, SSL_CTX* ssl_ctx, ThreadPool* pool, Logger* logger) {
+    while (true) {
+        struct sockaddr_in client_address;
+        socklen_t addrlen = sizeof(client_address);
+        
+        int client_fd = accept(server_fd, (struct sockaddr*)&client_address, &addrlen);
+        if (client_fd < 0) {
+            perror("HTTPS accept failed");
+            continue;
+        }
+
+        // Create SSL connection
+        SSL* ssl = SSL_new(ssl_ctx);
+        SSL_set_fd(ssl, client_fd);
+
+        // Perform SSL handshake
+        if (SSL_accept(ssl) <= 0) {
+            ERR_print_errors_fp(stderr);
+            logger->log("HTTPS handshake failed");
+            SSL_free(ssl);
+            close(client_fd);
+            continue;
+        }
+
+        Connection conn;
+        conn.fd = client_fd;
+        conn.ssl = ssl;
+        conn.is_ssl = true;
+
+        // Submit to thread pool
+        if (!pool->submit(conn)) {
+            // Queue full - send 503 Service Unavailable
+            std::string error_response = 
+                "HTTP/1.1 503 Service Unavailable\r\n"
+                "Content-Type: text/plain\r\n"
+                "Content-Length: 19\r\n"
+                "Connection: close\r\n"
+                "\r\n"
+                "Service Unavailable";
+            SSL_write(ssl, error_response.c_str(), error_response.size());
+            SSL_shutdown(ssl);
+            SSL_free(ssl);
+            close(client_fd);
+            logger->log("HTTPS queue full - rejected connection");
+        }
+    }
+}
+
+int main(int argc, char* argv[]) {
+    Config config = parse_args(argc, argv);
+    
+    Logger logger(config.logfile);
+    logger.log("Starting web server");
+    logger.log("Document root: " + config.docroot);
+    logger.log("Threads: " + std::to_string(config.num_threads));
+    
+    if (config.enable_cache) {
+        logger.log("Cache enabled: max " + std::to_string(config.max_cache_size / 1024 / 1024) + 
+                   " MB, max file " + std::to_string(config.max_file_size / 1024) + " KB");
+    } else {
+        logger.log("Cache disabled");
+    }
+
+    // Initialize file cache
+    FileCache* cache = nullptr;
+    if (config.enable_cache) {
+        cache = new FileCache(config.max_cache_size, config.max_file_size, &logger);
+    }
+
+    // Create HTTP socket
+    int http_fd = create_server_socket(config.port);
+    if (http_fd == -1) {
+        logger.log("Failed to create HTTP socket");
+        exit(EXIT_FAILURE);
+    }
+    logger.log("HTTP server listening on port " + std::to_string(config.port));
+
+    // Initialize SSL if enabled
+    SSL_CTX* ssl_ctx = nullptr;
+    int https_fd = -1;
+    
+    if (config.enable_ssl) {
+        if (config.ssl_key.empty()) {
+            logger.log("SSL key file not specified (use --ssl-key)");
+            close(http_fd);
+            exit(EXIT_FAILURE);
+        }
+        
+        init_openssl();
+        ssl_ctx = create_ssl_context();
+        
+        if (!ssl_ctx) {
+            logger.log("Failed to create SSL context");
+            close(http_fd);
+            exit(EXIT_FAILURE);
+        }
+        
+        if (!configure_ssl_context(ssl_ctx, config.ssl_cert, config.ssl_key)) {
+            logger.log("Failed to configure SSL context - check certificate and key files");
+            SSL_CTX_free(ssl_ctx);
+            close(http_fd);
+            exit(EXIT_FAILURE);
+        }
+        
+        https_fd = create_server_socket(config.ssl_port);
+        if (https_fd == -1) {
+            logger.log("Failed to create HTTPS socket");
+            SSL_CTX_free(ssl_ctx);
+            close(http_fd);
+            exit(EXIT_FAILURE);
+        }
+        
+        logger.log("HTTPS server listening on port " + std::to_string(config.ssl_port));
+    }
+
+    // Create thread pool
+    ThreadPool pool(config, &logger, cache);
+
+    // Start accept threads
+    std::thread http_thread(http_accept_thread, http_fd, &pool, &logger);
+    
+    std::thread* https_thread = nullptr;
+    if (config.enable_ssl) {
+        https_thread = new std::thread(https_accept_thread, https_fd, ssl_ctx, &pool, &logger);
+    }
+
+    // Wait for threads (they run forever)
+    http_thread.join();
+    if (https_thread) {
+        https_thread->join();
+        delete https_thread;
+    }
+
+    // Cleanup
+    close(http_fd);
+    if (https_fd != -1) {
+        close(https_fd);
+    }
+    if (ssl_ctx) {
+        SSL_CTX_free(ssl_ctx);
+        cleanup_openssl();
+    }
+    if (cache) {
+        delete cache;
+    }
+
+    return 0;
+}
