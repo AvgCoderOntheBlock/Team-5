@@ -1,0 +1,7 @@
+[
+  {
+    "directory": "/Users/jackson/OS/Team-5",
+    "command": "g++ -std=c++11 -Wall -Wextra -O2 -pthread -I/opt/homebrew/opt/openssl@3/include -c webserver.cpp -o webserver.o",
+    "file": "webserver.cpp"
+  }
+]
