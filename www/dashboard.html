@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Webserver Dashboard — Advanced UI</title>
+
+<style>
+  :root{
+    --bg:#071018; --card:rgba(18,28,38,0.64); --accent:#00d0ff; --muted:#8ea0b5;
+    --ok:#45ff9b; --warn:#ffea5a; --bad:#ff5c5c; --glass-border: rgba(255,255,255,0.06);
+    --glass-strong: rgba(255,255,255,0.08);
+  }
+  [data-theme="light"]{
+    --bg: #f3f7fb; --card: rgba(255,255,255,0.85); --accent:#006bb3; --muted:#4a5966;
+    --glass-border: rgba(0,0,0,0.06); --glass-strong: rgba(0,0,0,0.02);
+  }
+
+  html,body { height:100%; margin:0; font-family: Inter, "Segoe UI", Roboto, sans-serif; background:var(--bg); color: #eaf2f8; transition: background .25s ease; }
+
+  /* animated matrix scanlines layer */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:0;
+    background-image:
+      linear-gradient(transparent 66%, rgba(0,0,0,0.06) 67%),
+      linear-gradient(90deg, rgba(0,0,0,0.02), rgba(0,0,0,0.0));
+    background-size: 100% 6px, 200% 100%;
+    animation: shimmer 8s linear infinite;
+    pointer-events:none;
+    mix-blend-mode: overlay;
+    opacity: .55;
+  }
+  @keyframes shimmer { 0%{background-position:0 0,0 0} 100%{background-position:0 0, -100% 0} }
+
+  nav{
+    position: sticky; top:0; z-index:10;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 22px; gap:16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  nav .brand { display:flex; gap:12px; align-items:center; }
+  .logo {
+    width:42px; height:42px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45) inset;
+    font-weight:700; color:var(--accent);
+    font-size:18px;
+  }
+  nav h1{ margin:0; font-size:18px; letter-spacing:.4px; }
+  .nav-controls { display:flex; gap:8px; align-items:center; }
+
+  button.toggle {
+    background:var(--accent); color:#000; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:600;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  button.icon {
+    background: transparent; border:1px solid var(--glass-border); color:var(--muted); padding:8px; border-radius:8px; cursor:pointer;
+  }
+
+  .container { max-width:1200px; margin:18px auto; padding:0 18px; position:relative; z-index:5; }
+
+  .row { display:grid; grid-template-columns: 1fr 360px; gap:16px; align-items:start; }
+  @media (max-width:1000px){ .row{ grid-template-columns:1fr; } }
+
+  .grid {
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:14px;
+    margin-top: 12px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius:12px; padding:16px; border:1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{ transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+
+  .label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+  .value { font-size:22px; font-weight:800; margin-top:6px; }
+
+  .section-title { display:flex; justify-content:space-between; align-items:center; margin-top:18px; margin-bottom:8px; }
+  .section-title h3{ margin:0; font-size:15px; border-left:4px solid var(--accent); padding-left:10px; font-weight:700; }
+
+  /* Health ring & arc gauge layout */
+  .panel {
+    display:flex; gap:12px; align-items:center; justify-content:space-between;
+  }
+  .left {
+    flex:1;
+  }
+  .right {
+    width:340px;
+  }
+
+  /* Canvas styling */
+  canvas { width:100%; height:160px; border-radius:8px; display:block; }
+
+  /* collapse animation */
+  .collapsible { overflow:hidden; transition: max-height .35s cubic-bezier(.2,.9,.2,1); max-height:0; }
+  .collapsible.open { max-height: 600px; }
+
+  /* alert banner */
+  .alert {
+    display:flex; gap:12px; align-items:center; padding:12px; border-radius:10px; margin-bottom:12px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .alert .dot { width:10px; height:10px; border-radius:50%; }
+  .alert.warn { border-left:4px solid var(--warn); }
+  .alert.bad { border-left:4px solid var(--bad); }
+
+  /* per-path chart styling */
+  .bar {
+    height:18px; border-radius:6px; background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); margin-bottom:8px; overflow:hidden;
+  }
+  .bar-inner { height:100%; border-radius:6px; width:0%; background: linear-gradient(90deg, var(--accent), rgba(0,208,255,0.4)); transition: width .45s ease; }
+
+  pre { background: rgba(0,0,0,0.35); padding:12px; border-radius:8px; color: #d8e9fa; max-height:320px; overflow:auto; border:1px solid var(--glass-border); }
+
+  small.hint { color:var(--muted); font-size:12px; }
+
+</style>
+</head>
+<body data-theme="dark">
+
+<nav>
+  <div class="brand">
+    <div class="logo">WS</div>
+    <div>
+      <h1>Webserver Dashboard</h1>
+      <small class="hint"></small>
+    </div>
+  </div>
+
+  <div class="nav-controls">
+    <button id="toggleRealtime" class="icon" title="Toggle WebSocket real-time (fallback to polling)">Real-time</button>
+    <button id="themeToggle" class="toggle">Light/Dark</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="row">
+
+    <div>
+      <div class="section-title"><h3>Overview</h3><small id="lastUpdated" class="hint">Last updated: —</small></div>
+
+      <div class="grid">
+        <div class="card"><div class="label">Uptime (s)</div><div id="uptime" class="value">-</div></div>
+        <div class="card"><div class="label">Total Requests</div><div id="total_requests" class="value">-</div></div>
+        <div class="card"><div class="label">Active Connections</div><div id="active_connections" class="value">-</div></div>
+        <div class="card"><div class="label">Bytes Sent</div><div id="total_bytes_sent" class="value">-</div></div>
+        <div class="card"><div class="label">Cache Size (bytes)</div><div id="cache_bytes" class="value">-</div></div>
+        <div class="card"><div class="label">Cache Entries</div><div id="cache_entries" class="value">-</div></div>
+        <div class="card"><div class="label">Queue Size</div><div id="queue_size" class="value">-</div></div>
+        <div class="card"><div class="label">Threads</div><div id="threads" class="value">-</div></div>
+      </div>
+
+      <!-- Alert banner placeholder -->
+      <div id="alerts"></div>
+
+      <!-- throughput & mini chart -->
+      <div class="section-title" style="margin-top:18px;"><h3>Throughput (Requests)</h3><div><small class="hint">live trend</small></div></div>
+      <div class="card">
+        <canvas id="reqChart" width="600" height="160"></canvas>
+      </div>
+
+      <!-- per-path latency (collapsible) -->
+      <div class="section-title" style="margin-top:18px;">
+        <h3>Per-path Latency</h3>
+        <div>
+          <button id="togglePaths" class="icon">Toggle</button>
+        </div>
+      </div>
+
+      <div id="pathsPanel" class="card collapsible">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div><small class="hint">Avg latency per path (ms)</small></div>
+          <div><small class="hint">Top slowest paths shown</small></div>
+        </div>
+        <div id="pathsList" style="margin-top:12px"></div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT column: health ring + uptime gauge + raw JSON -->
+    <div class="right">
+      <div class="section-title"><h3>Health</h3></div>
+
+      <div class="card" style="text-align:center;">
+        <canvas id="healthRing" width="220" height="220" style="max-width:220px; margin:auto; display:block;"></canvas>
+        <div style="margin-top:8px;">
+          <div class="label">Load estimate</div>
+          <div id="loadLabel" class="value">-</div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:12px;"><h3>Uptime Gauge</h3></div>
+      <div class="card" style="text-align:center;">
+        <canvas id="uptimeGauge" width="260" height="120"></canvas>
+        <div style="margin-top:8px;"><small class="hint">Gauge shows progress through a day (visual)</small></div>
+      </div>
+
+      <div class="section-title" style="margin-top:12px;"><h3>Raw JSON</h3></div>
+      <div class="card"><pre id="raw">-</pre></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="/dashboard.js"></script>
+</body>
+</html>

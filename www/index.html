@@ -1,76 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multithreaded Web Server</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-        .container {
-            background-color: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #333;
-            border-bottom: 3px solid #4CAF50;
-            padding-bottom: 10px;
-        }
-        .feature {
-            margin: 20px 0;
-            padding: 15px;
-            background-color: #f9f9f9;
-            border-left: 4px solid #4CAF50;
-        }
-        .feature h2 {
-            margin-top: 0;
-            color: #4CAF50;
-        }
-        code {
-            background-color: #e8e8e8;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-family: 'Courier New', monospace;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multithreaded Web Server</title>
+
+<style>
+    :root{
+        --bg:#071018; --glass:rgba(255,255,255,0.12); --border:rgba(255,255,255,0.15);
+        --accent:#00d0ff; --muted:#9bb0c9;
+    }
+    body{
+        font-family: "Segoe UI", Inter, Roboto, sans-serif;
+        margin:0; padding:0;
+        background:var(--bg); color:#eaf2f8;
+        min-height:100vh;
+        display:flex; align-items:center; justify-content:center;
+        flex-direction:column;
+        overflow-x:hidden;
+    }
+
+    body::before{
+        content:"";
+        position:fixed; inset:0; z-index:-1;
+        background-image:
+            linear-gradient(transparent 65%, rgba(255,255,255,0.05) 66%),
+            linear-gradient(90deg, rgba(0,0,0,0.04), rgba(0,0,0,0.0));
+        background-size:100% 6px, 200% 100%;
+        animation:scan 8s linear infinite;
+        mix-blend-mode:overlay;
+        opacity:.5;
+    }
+    @keyframes scan{
+        0%{background-position:0 0,0 0}
+        100%{background-position:0 0,-100% 0}
+    }
+
+    .container{
+        width:90%;
+        max-width:880px;
+        margin:auto;
+        background:rgba(255,255,255,0.07);
+        border:1px solid var(--border);
+        border-radius:18px;
+        padding:36px 32px;
+        backdrop-filter:blur(14px);
+        box-shadow:0 12px 60px rgba(0,0,0,0.35);
+        animation:fadeUp .6s ease;
+    }
+    @keyframes fadeUp{
+        from{opacity:0; transform:translateY(20px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+
+    h1{
+        margin:0 0 10px;
+        font-size:32px;
+        font-weight:700;
+        color:var(--accent);
+        letter-spacing:.5px;
+        text-shadow:0 0 18px rgba(0,208,255,0.7);
+    }
+
+    p, li{
+        line-height:1.6;
+        font-size:15px;
+        color:#d8e6f4;
+    }
+
+    .feature{
+        margin:24px 0;
+        padding:20px 18px;
+        border-left:4px solid var(--accent);
+        border-radius:12px;
+        background:rgba(0,0,0,0.25);
+        backdrop-filter:blur(6px);
+        transition:transform .25s ease, box-shadow .25s ease;
+    }
+    .feature:hover{
+        transform:translateY(-4px);
+        box-shadow:0 14px 34px rgba(0,208,255,0.25);
+    }
+
+    .feature h2{
+        margin:0 0 10px;
+        color:var(--accent);
+    }
+
+    code{
+        background:rgba(255,255,255,0.10);
+        padding:6px 8px;
+        border-radius:6px;
+        font-family:"Courier New", monospace;
+        font-size:14px;
+        border:1px solid var(--border);
+        color:#9fdbff;
+    }
+
+    /* dashboard badge */
+    .dash-btn{
+        position:fixed;
+        top:18px; right:18px;
+        padding:10px 16px;
+        background:var(--accent);
+        color:#000;
+        border-radius:10px;
+        text-decoration:none;
+        font-weight:600;
+        box-shadow:0 10px 20px rgba(0,208,255,0.35);
+        transition:transform .2s ease;
+    }
+    .dash-btn:hover{
+        transform:scale(1.05);
+    }
+
+    /* glowing floating orb decoration */
+    .orb{
+        position:fixed;
+        width:220px; height:220px;
+        border-radius:50%;
+        background:radial-gradient(circle, rgba(0,208,255,0.22), transparent 70%);
+        filter:blur(30px);
+        animation:float 12s ease-in-out infinite alternate;
+        pointer-events:none;
+        z-index:-1;
+    }
+    .orb.one{ top:5%; left:8%; }
+    .orb.two{ bottom:8%; right:12%; animation-delay:4s; }
+    @keyframes float{
+        0%{transform:translateY(0) scale(1);}
+        100%{transform:translateY(40px) scale(1.15);}
+    }
+
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1> Multithreaded Web Server</h1>
-        <p>Welcome! This is a sample page served by the multithreaded web server.</p>
-        
-        <div class="feature">
-            <h2>Features</h2>
-            <ul>
-                <li>HTTP/1.1 support for GET and HEAD requests</li>
-                <li>Thread pool with bounded blocking queue</li>
-                <li>Safe path handling (prevents directory traversal)</li>
-                <li>Static file serving with proper Content-Type headers</li>
-                <li>Synchronized logging with timestamps</li>
-                <li>Socket read/write timeouts</li>
-            </ul>
-        </div>
 
-        <div class="feature">
-            <h2>Server Information</h2>
-            <p>This server is built with C++11 and uses POSIX sockets for networking.</p>
-            <p>It supports concurrent request handling through a thread pool architecture.</p>
-        </div>
+<a href="/dashboard.html" class="dash-btn">🚀 Open Dashboard</a>
 
-        <div class="feature">
-            <h2>Testing</h2>
-            <p>You can test the server with ApacheBench:</p>
-            <code>ab -n 200 -c 20 http://127.0.0.1:8080/</code>
-        </div>
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<div class="container">
+    <h1>Multithreaded Web Server</h1>
+    <p>Welcome! This is a sleek landing page served by your high-performance multithreaded server.</p>
+
+    <div class="feature">
+        <h2>Core Features</h2>
+        <ul>
+            <li>HTTP/1.1 GET and HEAD support</li>
+            <li>Thread-pool execution engine with bounded queue</li>
+            <li>Secure filesystem access</li>
+            <li>Static file delivery with MIME detection</li>
+            <li>Synchronized logging with timestamps</li>
+            <li>Socket read/write timeouts</li>
+        </ul>
     </div>
+
+    <div class="feature">
+        <h2>Server Architecture</h2>
+        <p>This server is written in C++11 using POSIX sockets and a dispatcher thread pool to serve many clients concurrently.</p>
+    </div>
+
+    <div class="feature">
+        <h2>🛠 Testing Tools</h2>
+        <p>Try benchmarking with ApacheBench:</p>
+        <code>ab -n 200 -c 20 http://127.0.0.1:8080/</code>
+    </div>
+</div>
+
 </body>
 </html>
-
-

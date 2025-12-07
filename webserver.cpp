@@ -24,6 +24,7 @@
 #include <iomanip>
 #include <map>
 #include <list>
+#include <chrono>
 #include <openssl/ssl.h>
 #include <openssl/err.h>
 
@@ -53,6 +54,29 @@ struct Config {
     size_t max_file_size = DEFAULT_MAX_FILE_SIZE;
     bool enable_cache = true;
 };
+
+// Runtime metrics (simple atomics)
+static std::atomic<uint64_t> g_total_requests{0};
+static std::atomic<uint64_t> g_total_responses{0};
+static std::atomic<uint64_t> g_total_bytes_sent{0};
+static std::atomic<uint64_t> g_active_connections{0};
+static auto g_start_time = std::chrono::steady_clock::now();
+// Path-level metrics: count and total latency in ms
+static std::mutex g_metrics_mutex;
+static std::map<std::string, std::pair<uint64_t, uint64_t>> g_path_stats; // path -> (count, total_latency_ms)
+static std::atomic<uint64_t> g_total_latency_ms{0};
+
+// Basic JSON string escaper for double quotes and backslashes
+static std::string json_escape(const std::string& s) {
+    std::string out;
+    out.reserve(s.size());
+    for (char c : s) {
+        if (c == '\\') out += "\\\\";
+        else if (c == '"') out += "\\\"";
+        else out += c;
+    }
+    return out;
+}
 
 // Thread-safe logger
 class Logger {
@@ -261,10 +285,16 @@ private:
 
     // Write to connection (handles both SSL and plain)
     ssize_t conn_write(Connection& conn, const char* buffer, size_t len) {
+        ssize_t ret = 0;
         if (conn.is_ssl && conn.ssl) {
-            return SSL_write(conn.ssl, buffer, len);
+            ret = SSL_write(conn.ssl, buffer, (int)len);
+        } else {
+            ret = send(conn.fd, buffer, len, 0);
         }
-        return send(conn.fd, buffer, len, 0);
+        if (ret > 0) {
+            g_total_bytes_sent += static_cast<uint64_t>(ret);
+        }
+        return ret;
     }
 
     void worker_thread() {
@@ -285,6 +315,7 @@ private:
     }
 
     void handle_client(Connection& conn) {
+        auto req_start = std::chrono::steady_clock::now();
         // Set socket timeout
         struct timeval timeout;
         timeout.tv_sec = SOCKET_TIMEOUT_SEC;
@@ -311,12 +342,32 @@ private:
         std::string protocol = conn.is_ssl ? "HTTPS" : "HTTP";
         logger_->log(protocol + " Request: " + method + " " + path);
 
+        // Update basic metrics
+        g_total_requests++;
+        g_active_connections++;
+
+        // Expose runtime metrics at /metrics or /api/metrics
+        if (method == "GET" && (path == "/metrics" || path == "/api/metrics")) {
+            send_metrics(conn);
+            cleanup_connection(conn);
+            return;
+        }
+
         // Handle POST requests
         if (method == "POST") {
             
             // Only support the /echo endpoint
             if (path != "/echo") {
                 send_error(conn, 404, "Not Found");
+                // record small latency for this path
+                auto req_end = std::chrono::steady_clock::now();
+                auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(req_end - req_start).count();
+                {
+                    std::lock_guard<std::mutex> lock(g_metrics_mutex);
+                    g_path_stats[path].first += 1;
+                    g_path_stats[path].second += ms;
+                }
+                g_total_latency_ms += ms;
                 cleanup_connection(conn);
                 return;
             }
@@ -406,15 +457,34 @@ private:
 
             std::string response_str = response.str();
             conn_write(conn, response_str.c_str(), response_str.size());
+            g_total_responses++;
+            // record latency for POST /echo
+            auto req_end = std::chrono::steady_clock::now();
+            auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(req_end - req_start).count();
+            {
+                std::lock_guard<std::mutex> lock(g_metrics_mutex);
+                g_path_stats[path].first += 1;
+                g_path_stats[path].second += ms;
+            }
+            g_total_latency_ms += ms;
             cleanup_connection(conn);
             return;
         }
 
         // Handle GET and HEAD requests
         if (method == "GET" || method == "HEAD") {
+            // serve_file will measure and record latency for the requested path
             serve_file(conn, path, method == "HEAD");
         } else {
             send_error(conn, 501, "Not Implemented");
+            auto req_end = std::chrono::steady_clock::now();
+            auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(req_end - req_start).count();
+            {
+                std::lock_guard<std::mutex> lock(g_metrics_mutex);
+                g_path_stats[path].first += 1;
+                g_path_stats[path].second += ms;
+            }
+            g_total_latency_ms += ms;
         }
 
         cleanup_connection(conn);
@@ -426,9 +496,75 @@ private:
             SSL_free(conn.ssl);
         }
         close(conn.fd);
+        // Decrement active connection counter
+        if (g_active_connections > 0) {
+            g_active_connections--;
+        }
+    }
+
+    // Send a small JSON object with runtime metrics
+    void send_metrics(Connection& conn) {
+        using namespace std::chrono;
+        auto uptime = duration_cast<seconds>(steady_clock::now() - g_start_time).count();
+        uint64_t total_req = g_total_requests.load();
+        uint64_t active_conn = g_active_connections.load();
+        uint64_t bytes_sent = g_total_bytes_sent.load();
+        size_t cache_bytes = cache_ ? cache_->size() : 0;
+        size_t cache_count = cache_ ? cache_->count() : 0;
+        size_t queue_sz = queue_.size();
+        int threads = config_.num_threads;
+
+        std::ostringstream body;
+        body << "{";
+        body << "\"uptime_seconds\":" << uptime << ",";
+        body << "\"total_requests\":" << total_req << ",";
+        body << "\"active_connections\":" << active_conn << ",";
+        body << "\"total_bytes_sent\":" << bytes_sent << ",";
+        body << "\"cache_bytes\":" << cache_bytes << ",";
+        body << "\"cache_entries\":" << cache_count << ",";
+        body << "\"queue_size\":" << queue_sz << ",";
+        body << "\"threads\":" << threads << ",";
+        // global latency
+        uint64_t total_resp = g_total_responses.load();
+        uint64_t total_latency = g_total_latency_ms.load();
+        double avg_latency = total_resp > 0 ? (double)total_latency / (double)total_resp : 0.0;
+        body << "\"avg_latency_ms\":" << avg_latency << ",";
+
+        // per-path stats
+        body << "\"paths\":{";
+        {
+            std::lock_guard<std::mutex> lock(g_metrics_mutex);
+            bool first = true;
+            for (const auto& kv : g_path_stats) {
+                if (!first) body << ",";
+                first = false;
+                const std::string& p = kv.first;
+                uint64_t cnt = kv.second.first;
+                uint64_t tot_ms = kv.second.second;
+                double avg = cnt > 0 ? (double)tot_ms / (double)cnt : 0.0;
+                std::string esc = json_escape(p);
+                body << "\"" << esc << "\":{\"count\":" << cnt << ",\"avg_ms\":" << avg << "}";
+            }
+        }
+        body << "}";
+        body << "}";
+
+        std::string body_str = body.str();
+        std::ostringstream response;
+        response << "HTTP/1.1 200 OK\r\n";
+        response << "Content-Type: application/json\r\n";
+        response << "Content-Length: " << body_str.size() << "\r\n";
+        response << "Connection: close\r\n";
+        response << "\r\n";
+        response << body_str;
+
+        std::string response_str = response.str();
+        conn_write(conn, response_str.c_str(), response_str.size());
+        g_total_responses++;
     }
 
     void serve_file(Connection& conn, const std::string& request_path, bool head_only) {
+        auto file_start = std::chrono::steady_clock::now();
         // Normalize path
         std::string path = request_path;
         if (path == "/") {
@@ -506,6 +642,17 @@ private:
 
         std::string response_str = response.str();
         conn_write(conn, response_str.c_str(), response_str.size());
+
+        // record latency for this served path
+        auto file_end = std::chrono::steady_clock::now();
+        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(file_end - file_start).count();
+        {
+            std::lock_guard<std::mutex> lock(g_metrics_mutex);
+            g_path_stats[request_path].first += 1;
+            g_path_stats[request_path].second += ms;
+        }
+        g_total_latency_ms += ms;
+        g_total_responses++;
     }
 
     std::string sanitize_path(const std::string& path) {
@@ -576,6 +723,7 @@ private:
 
         std::string response_str = response.str();
         conn_write(conn, response_str.c_str(), response_str.size());
+        g_total_responses++;
     }
 
 public:

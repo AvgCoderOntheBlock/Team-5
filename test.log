@@ -1,0 +1,1496 @@
+[2025-12-07 06:15:21] Starting web server
+[2025-12-07 06:15:21] Document root: ./www
+[2025-12-07 06:15:21] Threads: 16
+[2025-12-07 06:15:21] Cache enabled: max 50 MB, max file 5120 KB
+[2025-12-07 06:15:21] Failed to create HTTP socket
+[2025-12-07 06:21:08] Starting web server
+[2025-12-07 06:21:08] Document root: ./www
+[2025-12-07 06:21:08] Threads: 16
+[2025-12-07 06:21:08] Cache enabled: max 50 MB, max file 5120 KB
+[2025-12-07 06:21:08] HTTP server listening on port 8080
+[2025-12-07 06:21:08] HTTPS server listening on port 8443
+[2025-12-07 06:21:09] HTTP Request: GET /metrics
+[2025-12-07 06:21:10] HTTP Request: GET /metrics
+[2025-12-07 06:21:11] HTTP Request: GET /metrics-ws
+[2025-12-07 06:21:13] HTTP Request: GET /metrics
+[2025-12-07 06:21:15] HTTP Request: GET /metrics
+[2025-12-07 06:21:16] HTTP Request: GET /metrics-ws
+[2025-12-07 06:21:17] HTTP Request: GET /metrics
+[2025-12-07 06:21:19] HTTP Request: GET /metrics
+[2025-12-07 06:21:21] HTTP Request: GET /metrics
+[2025-12-07 06:21:23] HTTP Request: GET /metrics-ws
+[2025-12-07 06:21:23] HTTP Request: GET /metrics
+[2025-12-07 06:21:26] HTTP Request: GET /metrics
+[2025-12-07 06:21:28] HTTP Request: GET /metrics
+[2025-12-07 06:21:30] HTTP Request: GET /metrics
+[2025-12-07 06:21:31] HTTP Request: GET /metrics-ws
+[2025-12-07 06:21:32] HTTP Request: GET /metrics
+[2025-12-07 06:21:34] HTTP Request: GET /metrics
+[2025-12-07 06:21:36] HTTP Request: GET /metrics
+[2025-12-07 06:21:37] HTTP Request: GET /metrics-ws
+[2025-12-07 06:21:36] HTTP Request: GET /metrics
+[2025-12-07 06:21:38] HTTP Request: GET /metrics
+[2025-12-07 06:21:40] HTTP Request: GET /metrics-ws
+[2025-12-07 06:21:41] HTTP Request: GET /metrics
+[2025-12-07 06:21:41] HTTP Request: GET /metrics
+[2025-12-07 06:21:42] HTTP Request: GET /metrics
+[2025-12-07 06:21:42] HTTP Request: GET /metrics
+[2025-12-07 06:21:45] HTTP Request: GET /metrics
+[2025-12-07 06:21:46] HTTP Request: GET /metrics-ws
+[2025-12-07 06:21:47] HTTP Request: GET /metrics
+[2025-12-07 06:21:49] HTTP Request: GET /metrics
+[2025-12-07 06:21:51] HTTP Request: GET /metrics
+[2025-12-07 06:21:54] HTTP Request: GET /metrics
+[2025-12-07 06:21:54] HTTP Request: GET /metrics-ws
+[2025-12-07 06:21:55] HTTP Request: GET /metrics
+[2025-12-07 06:21:58] HTTP Request: GET /metrics
+[2025-12-07 06:22:00] HTTP Request: GET /metrics
+[2025-12-07 06:22:01] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:02] HTTP Request: GET /metrics
+[2025-12-07 06:22:04] HTTP Request: GET /metrics
+[2025-12-07 06:22:06] HTTP Request: GET /metrics
+[2025-12-07 06:22:06] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:06] HTTP Request: GET /metrics
+[2025-12-07 06:22:09] HTTP Request: GET /metrics
+[2025-12-07 06:22:10] HTTP Request: GET /metrics
+[2025-12-07 06:22:11] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:13] HTTP Request: GET /metrics
+[2025-12-07 06:22:15] HTTP Request: GET /metrics
+[2025-12-07 06:22:17] HTTP Request: GET /metrics
+[2025-12-07 06:22:18] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:19] HTTP Request: GET /metrics
+[2025-12-07 06:22:21] HTTP Request: GET /metrics
+[2025-12-07 06:22:23] HTTP Request: GET /metrics
+[2025-12-07 06:22:25] HTTP Request: GET /dashboard.html
+[2025-12-07 06:22:25] Cache store: ./www/dashboard.html (8675 bytes)
+[2025-12-07 06:22:25] HTTP Request: GET /dashboard.js
+[2025-12-07 06:22:25] Cache store: ./www/dashboard.js (12289 bytes)
+[2025-12-07 06:22:25] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:25] HTTP Request: GET /metrics
+[2025-12-07 06:22:26] HTTP Request: GET /metrics
+[2025-12-07 06:22:26] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:26] HTTP Request: GET /metrics
+[2025-12-07 06:22:27] HTTP Request: GET /metrics
+[2025-12-07 06:22:27] HTTP Request: GET /metrics
+[2025-12-07 06:22:28] HTTP Request: GET /metrics
+[2025-12-07 06:22:28] HTTP Request: GET /metrics
+[2025-12-07 06:22:28] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:28] HTTP Request: GET /metrics
+[2025-12-07 06:22:29] HTTP Request: GET /metrics
+[2025-12-07 06:22:30] HTTP Request: GET /metrics
+[2025-12-07 06:22:30] HTTP Request: GET /metrics
+[2025-12-07 06:22:30] HTTP Request: GET /metrics
+[2025-12-07 06:22:31] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:32] HTTP Request: GET /metrics
+[2025-12-07 06:22:32] HTTP Request: GET /metrics
+[2025-12-07 06:22:32] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:32] HTTP Request: GET /metrics
+[2025-12-07 06:22:33] HTTP Request: GET /metrics
+[2025-12-07 06:22:33] HTTP Request: GET /metrics
+[2025-12-07 06:22:33] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:34] HTTP Request: GET /metrics
+[2025-12-07 06:22:34] HTTP Request: GET /metrics
+[2025-12-07 06:22:34] HTTP Request: GET /metrics
+[2025-12-07 06:22:35] HTTP Request: GET /metrics
+[2025-12-07 06:22:35] HTTP Request: GET /metrics
+[2025-12-07 06:22:36] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:36] HTTP Request: GET /metrics
+[2025-12-07 06:22:36] HTTP Request: GET /metrics
+[2025-12-07 06:22:37] HTTP Request: GET /metrics
+[2025-12-07 06:22:37] HTTP Request: GET /metrics
+[2025-12-07 06:22:37] HTTP Request: GET /metrics
+[2025-12-07 06:22:38] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:38] HTTP Request: GET /metrics
+[2025-12-07 06:22:37] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:37] HTTP Request: GET /metrics
+[2025-12-07 06:22:38] HTTP Request: GET /metrics
+[2025-12-07 06:22:38] HTTP Request: GET /metrics
+[2025-12-07 06:22:38] HTTP Request: GET /metrics
+[2025-12-07 06:22:38] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:39] HTTP Request: GET /metrics
+[2025-12-07 06:22:39] HTTP Request: GET /metrics
+[2025-12-07 06:22:39] HTTP Request: GET /metrics
+[2025-12-07 06:22:40] HTTP Request: GET /metrics
+[2025-12-07 06:22:41] HTTP Request: GET /metrics
+[2025-12-07 06:22:41] HTTP Request: GET /metrics
+[2025-12-07 06:22:41] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:41] HTTP Request: GET /metrics
+[2025-12-07 06:22:42] HTTP Request: GET /metrics
+[2025-12-07 06:22:42] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:42] HTTP Request: GET /metrics
+[2025-12-07 06:22:43] HTTP Request: GET /metrics
+[2025-12-07 06:22:43] HTTP Request: GET /metrics
+[2025-12-07 06:22:44] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:45] HTTP Request: GET /metrics
+[2025-12-07 06:22:45] HTTP Request: GET /metrics
+[2025-12-07 06:22:45] HTTP Request: GET /metrics
+[2025-12-07 06:22:46] HTTP Request: GET /metrics
+[2025-12-07 06:22:46] HTTP Request: GET /metrics
+[2025-12-07 06:22:46] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:47] HTTP Request: GET /metrics
+[2025-12-07 06:22:47] HTTP Request: GET /metrics
+[2025-12-07 06:22:47] HTTP Request: GET /metrics
+[2025-12-07 06:22:48] HTTP Request: GET /metrics
+[2025-12-07 06:22:48] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:48] HTTP Request: GET /metrics
+[2025-12-07 06:22:49] HTTP Request: GET /metrics
+[2025-12-07 06:22:49] HTTPS handshake failed
+[2025-12-07 06:22:49] HTTPS handshake failed
+[2025-12-07 06:22:49] HTTPS handshake failed
+[2025-12-07 06:22:49] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:49] HTTPS Request: GET /dashboard.html
+[2025-12-07 06:22:49] Cache hit: ./www/dashboard.html
+[2025-12-07 06:22:50] HTTPS Request: GET /dashboard.js
+[2025-12-07 06:22:50] Cache hit: ./www/dashboard.js
+[2025-12-07 06:22:50] HTTPS handshake failed
+[2025-12-07 06:22:50] HTTPS handshake failed
+[2025-12-07 06:22:50] HTTPS handshake failed
+[2025-12-07 06:22:50] HTTPS Request: GET /metrics
+[2025-12-07 06:22:50] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:22:50] HTTP Request: GET /metrics
+[2025-12-07 06:22:51] HTTP Request: GET /metrics
+[2025-12-07 06:22:51] HTTPS Request: GET /metrics
+[2025-12-07 06:22:51] HTTPS handshake failed
+[2025-12-07 06:22:51] HTTP Request: GET /metrics
+[2025-12-07 06:22:51] HTTPS Request: GET /metrics
+[2025-12-07 06:22:51] HTTP Request: GET /metrics
+[2025-12-07 06:22:52] HTTP Request: GET /metrics
+[2025-12-07 06:22:52] HTTPS Request: GET /metrics
+[2025-12-07 06:22:52] HTTPS handshake failed
+[2025-12-07 06:22:52] HTTPS Request: GET /metrics
+[2025-12-07 06:22:53] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:53] HTTPS handshake failed
+[2025-12-07 06:22:53] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:22:53] HTTP Request: GET /metrics
+[2025-12-07 06:22:53] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:54] HTTP Request: GET /metrics
+[2025-12-07 06:22:54] HTTP Request: GET /metrics
+[2025-12-07 06:22:54] HTTPS Request: GET /metrics
+[2025-12-07 06:22:54] HTTPS handshake failed
+[2025-12-07 06:22:54] HTTP Request: GET /metrics
+[2025-12-07 06:22:55] HTTP Request: GET /metrics
+[2025-12-07 06:22:55] HTTPS Request: GET /metrics
+[2025-12-07 06:22:55] HTTPS Request: GET /metrics
+[2025-12-07 06:22:55] HTTPS handshake failed
+[2025-12-07 06:22:55] HTTP Request: GET /metrics
+[2025-12-07 06:22:56] HTTPS Request: GET /metrics
+[2025-12-07 06:22:56] HTTPS handshake failed
+[2025-12-07 06:22:56] HTTP Request: GET /metrics-ws
+[2025-12-07 06:22:56] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:22:57] HTTP Request: GET /metrics
+[2025-12-07 06:22:57] HTTP Request: GET /metrics
+[2025-12-07 06:22:57] HTTPS Request: GET /metrics
+[2025-12-07 06:22:57] HTTPS handshake failed
+[2025-12-07 06:22:57] HTTP Request: GET /metrics
+[2025-12-07 06:22:58] HTTPS Request: GET /metrics
+[2025-12-07 06:22:58] HTTP Request: GET /metrics
+[2025-12-07 06:22:58] HTTP Request: GET /metrics
+[2025-12-07 06:22:58] HTTPS Request: GET /metrics
+[2025-12-07 06:22:59] HTTPS handshake failed
+[2025-12-07 06:22:59] HTTPS handshake failed
+[2025-12-07 06:22:59] HTTPS Request: GET /metrics
+[2025-12-07 06:22:59] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:22:59] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:00] HTTP Request: GET /metrics
+[2025-12-07 06:23:00] HTTPS Request: GET /metrics
+[2025-12-07 06:23:00] HTTP Request: GET /metrics
+[2025-12-07 06:23:00] HTTPS handshake failed
+[2025-12-07 06:23:00] HTTP Request: GET /metrics
+[2025-12-07 06:23:00] HTTPS Request: GET /metrics
+[2025-12-07 06:23:01] HTTPS Request: GET /metrics
+[2025-12-07 06:23:01] HTTP Request: GET /metrics
+[2025-12-07 06:23:01] HTTP Request: GET /metrics
+[2025-12-07 06:23:01] HTTPS handshake failed
+[2025-12-07 06:23:01] HTTPS Request: GET /metrics
+[2025-12-07 06:23:02] HTTP Request: GET /metrics
+[2025-12-07 06:23:02] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:02] HTTPS handshake failed
+[2025-12-07 06:23:02] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:03] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:03] HTTPS Request: GET /metrics
+[2025-12-07 06:23:03] HTTP Request: GET /metrics
+[2025-12-07 06:23:03] HTTP Request: GET /metrics
+[2025-12-07 06:23:03] HTTP Request: GET /metrics
+[2025-12-07 06:23:03] HTTPS handshake failed
+[2025-12-07 06:23:03] HTTP Request: GET /metrics
+[2025-12-07 06:23:04] HTTPS Request: GET /metrics
+[2025-12-07 06:23:04] HTTPS Request: GET /metrics
+[2025-12-07 06:23:04] HTTP Request: GET /metrics
+[2025-12-07 06:23:04] HTTP Request: GET /metrics
+[2025-12-07 06:23:04] HTTPS handshake failed
+[2025-12-07 06:23:05] HTTP Request: GET /metrics
+[2025-12-07 06:23:05] HTTPS handshake failed
+[2025-12-07 06:23:05] HTTPS Request: GET /metrics
+[2025-12-07 06:23:05] HTTPS Request: GET /metrics
+[2025-12-07 06:23:05] HTTPS handshake failed
+[2025-12-07 06:23:05] HTTPS handshake failed
+[2025-12-07 06:23:06] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:06] HTTPS Request: GET /metrics
+[2025-12-07 06:23:06] HTTPS Request: GET /metrics
+[2025-12-07 06:23:06] HTTP Request: GET /metrics
+[2025-12-07 06:23:06] HTTPS handshake failed
+[2025-12-07 06:23:07] HTTPS Request: GET /metrics
+[2025-12-07 06:23:07] HTTPS Request: GET /metrics
+[2025-12-07 06:23:07] HTTPS handshake failed
+[2025-12-07 06:23:08] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:08] HTTPS Request: GET /metrics
+[2025-12-07 06:23:08] HTTPS Request: GET /metrics
+[2025-12-07 06:23:08] HTTPS handshake failed
+[2025-12-07 06:23:08] HTTP Request: GET /metrics
+[2025-12-07 06:23:09] HTTPS handshake failed
+[2025-12-07 06:23:09] HTTP Request: GET /metrics
+[2025-12-07 06:23:09] HTTPS handshake failed
+[2025-12-07 06:23:09] HTTP Request: GET /metrics
+[2025-12-07 06:23:09] HTTPS Request: GET /metrics
+[2025-12-07 06:23:09] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:07] HTTPS Request: GET /metrics
+[2025-12-07 06:23:07] HTTP Request: GET /metrics
+[2025-12-07 06:23:07] HTTPS handshake failed
+[2025-12-07 06:23:07] HTTP Request: GET /metrics
+[2025-12-07 06:23:08] HTTPS Request: GET /metrics
+[2025-12-07 06:23:08] HTTPS Request: GET /metrics
+[2025-12-07 06:23:08] HTTP Request: GET /metrics
+[2025-12-07 06:23:08] HTTPS handshake failed
+[2025-12-07 06:23:09] HTTPS Request: GET /metrics
+[2025-12-07 06:23:09] HTTPS Request: GET /metrics
+[2025-12-07 06:23:10] HTTPS handshake failed
+[2025-12-07 06:23:10] HTTPS handshake failed
+[2025-12-07 06:23:10] HTTPS Request: GET /metrics
+[2025-12-07 06:23:10] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:10] HTTPS Request: GET /metrics
+[2025-12-07 06:23:11] HTTP Request: GET /metrics
+[2025-12-07 06:23:11] HTTPS handshake failed
+[2025-12-07 06:23:11] HTTPS Request: GET /metrics
+[2025-12-07 06:23:11] HTTPS Request: GET /metrics
+[2025-12-07 06:23:12] HTTPS handshake failed
+[2025-12-07 06:23:12] HTTPS Request: GET /metrics
+[2025-12-07 06:23:12] HTTPS Request: GET /metrics
+[2025-12-07 06:23:12] HTTP Request: GET /metrics
+[2025-12-07 06:23:13] HTTPS handshake failed
+[2025-12-07 06:23:13] HTTPS handshake failed
+[2025-12-07 06:23:13] HTTPS Request: GET /metrics
+[2025-12-07 06:23:13] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:13] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:13] HTTPS Request: GET /metrics
+[2025-12-07 06:23:14] HTTP Request: GET /metrics
+[2025-12-07 06:23:14] HTTPS handshake failed
+[2025-12-07 06:23:14] HTTP Request: GET /metrics
+[2025-12-07 06:23:14] HTTPS handshake failed
+[2025-12-07 06:23:14] HTTPS Request: GET /metrics
+[2025-12-07 06:23:14] HTTPS Request: GET /metrics
+[2025-12-07 06:23:14] HTTP Request: GET /metrics
+[2025-12-07 06:23:15] HTTPS handshake failed
+[2025-12-07 06:23:15] HTTP Request: GET /metrics
+[2025-12-07 06:23:15] HTTPS handshake failed
+[2025-12-07 06:23:15] HTTP Request: GET /metrics
+[2025-12-07 06:23:15] HTTPS Request: GET /metrics
+[2025-12-07 06:23:16] HTTPS Request: GET /metrics
+[2025-12-07 06:23:16] HTTP Request: GET /metrics
+[2025-12-07 06:23:16] HTTPS handshake failed
+[2025-12-07 06:23:16] HTTP Request: GET /metrics
+[2025-12-07 06:23:16] HTTPS handshake failed
+[2025-12-07 06:23:16] HTTPS handshake failed
+[2025-12-07 06:23:16] HTTPS Request: GET /metrics
+[2025-12-07 06:23:16] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:17] HTTPS Request: GET /metrics
+[2025-12-07 06:23:17] HTTP Request: GET /metrics
+[2025-12-07 06:23:17] HTTPS handshake failed
+[2025-12-07 06:23:17] HTTPS Request: GET /metrics
+[2025-12-07 06:23:17] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:18] HTTPS Request: GET /metrics
+[2025-12-07 06:23:18] HTTP Request: GET /metrics
+[2025-12-07 06:23:18] HTTPS handshake failed
+[2025-12-07 06:23:18] HTTP Request: GET /metrics
+[2025-12-07 06:23:18] HTTPS handshake failed
+[2025-12-07 06:23:18] HTTPS Request: GET /metrics
+[2025-12-07 06:23:19] HTTPS Request: GET /metrics
+[2025-12-07 06:23:19] HTTP Request: GET /metrics
+[2025-12-07 06:23:19] HTTP Request: GET /metrics
+[2025-12-07 06:23:19] HTTPS handshake failed
+[2025-12-07 06:23:19] HTTPS handshake failed
+[2025-12-07 06:23:19] HTTP Request: GET /metrics
+[2025-12-07 06:23:19] HTTPS Request: GET /metrics
+[2025-12-07 06:23:19] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:20] HTTPS Request: GET /metrics
+[2025-12-07 06:23:20] HTTPS handshake failed
+[2025-12-07 06:23:21] HTTPS Request: GET /metrics
+[2025-12-07 06:23:21] HTTP Request: GET /metrics
+[2025-12-07 06:23:21] HTTPS Request: GET /metrics
+[2025-12-07 06:23:21] HTTPS handshake failed
+[2025-12-07 06:23:22] HTTPS handshake failed
+[2025-12-07 06:23:22] HTTPS Request: GET /metrics
+[2025-12-07 06:23:22] HTTPS Request: GET /metrics
+[2025-12-07 06:23:22] HTTPS handshake failed
+[2025-12-07 06:23:22] HTTPS handshake failed
+[2025-12-07 06:23:23] HTTPS Request: GET /metrics
+[2025-12-07 06:23:23] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:23] HTTPS Request: GET /metrics
+[2025-12-07 06:23:23] HTTP Request: GET /metrics
+[2025-12-07 06:23:23] HTTPS handshake failed
+[2025-12-07 06:23:24] HTTPS handshake failed
+[2025-12-07 06:23:24] HTTPS Request: GET /metrics
+[2025-12-07 06:23:24] HTTPS Request: GET /metrics
+[2025-12-07 06:23:25] HTTPS handshake failed
+[2025-12-07 06:23:25] HTTPS handshake failed
+[2025-12-07 06:23:25] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:25] HTTPS Request: GET /metrics
+[2025-12-07 06:23:25] HTTPS Request: GET /metrics
+[2025-12-07 06:23:25] HTTP Request: GET /metrics
+[2025-12-07 06:23:26] HTTPS handshake failed
+[2025-12-07 06:23:26] HTTP Request: GET /metrics
+[2025-12-07 06:23:26] HTTPS handshake failed
+[2025-12-07 06:23:26] HTTP Request: GET /metrics
+[2025-12-07 06:23:26] HTTPS Request: GET /metrics
+[2025-12-07 06:23:26] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:26] HTTPS Request: GET /metrics
+[2025-12-07 06:23:26] HTTP Request: GET /metrics
+[2025-12-07 06:23:27] HTTP Request: GET /metrics
+[2025-12-07 06:23:27] HTTPS handshake failed
+[2025-12-07 06:23:27] HTTP Request: GET /?id=89fafb90-b567-41ad-8caf-5450c1faa3dd&vscodeBrowserReqId=1765110206958
+[2025-12-07 06:23:27] HTTPS handshake failed
+[2025-12-07 06:23:27] HTTPS Request: GET /metrics
+[2025-12-07 06:23:27] HTTPS Request: GET /metrics
+[2025-12-07 06:23:27] HTTP Request: GET /metrics
+[2025-12-07 06:23:28] HTTPS handshake failed
+[2025-12-07 06:23:28] HTTPS Request: GET /metrics
+[2025-12-07 06:23:28] HTTPS Request: GET /metrics
+[2025-12-07 06:23:29] HTTPS handshake failed
+[2025-12-07 06:23:29] HTTPS handshake failed
+[2025-12-07 06:23:29] HTTPS handshake failed
+[2025-12-07 06:23:29] HTTPS Request: GET /metrics
+[2025-12-07 06:23:29] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:30] HTTPS Request: GET /metrics
+[2025-12-07 06:23:30] HTTP Request: GET /metrics
+[2025-12-07 06:23:30] HTTPS handshake failed
+[2025-12-07 06:23:30] HTTPS handshake failed
+[2025-12-07 06:23:30] HTTPS Request: GET /metrics
+[2025-12-07 06:23:31] HTTPS Request: GET /metrics
+[2025-12-07 06:23:31] HTTPS handshake failed
+[2025-12-07 06:23:31] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:31] HTTPS handshake failed
+[2025-12-07 06:23:31] HTTPS Request: GET /metrics
+[2025-12-07 06:23:32] HTTPS Request: GET /metrics
+[2025-12-07 06:23:32] HTTP Request: GET /metrics
+[2025-12-07 06:23:32] HTTPS handshake failed
+[2025-12-07 06:23:32] HTTP Request: GET /metrics
+[2025-12-07 06:23:32] HTTPS handshake failed
+[2025-12-07 06:23:32] HTTP Request: GET /metrics
+[2025-12-07 06:23:32] HTTPS Request: GET /metrics
+[2025-12-07 06:23:33] HTTP Request: GET /metrics
+[2025-12-07 06:23:33] HTTPS handshake failed
+[2025-12-07 06:23:33] HTTP Request: GET /metrics
+[2025-12-07 06:23:33] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:34] HTTP Request: GET /?id=89fafb90-b567-41ad-8caf-5450c1faa3dd&vscodeBrowserReqId=1765110213334
+[2025-12-07 06:23:34] HTTP Request: GET /metrics
+[2025-12-07 06:23:34] HTTPS Request: GET /metrics
+[2025-12-07 06:23:34] HTTPS handshake failed
+[2025-12-07 06:23:34] HTTPS handshake failed
+[2025-12-07 06:23:35] HTTPS Request: GET /metrics
+[2025-12-07 06:23:35] HTTPS Request: GET /metrics
+[2025-12-07 06:23:35] HTTP Request: GET /?id=89fafb90-b567-41ad-8caf-5450c1faa3dd&vscodeBrowserReqId=1765110215130
+[2025-12-07 06:23:35] HTTPS handshake failed
+[2025-12-07 06:23:35] HTTPS handshake failed
+[2025-12-07 06:23:36] HTTPS Request: GET /metrics
+[2025-12-07 06:23:36] HTTP Request: GET /metrics
+[2025-12-07 06:23:37] HTTP Request: GET /?id=89fafb90-b567-41ad-8caf-5450c1faa3dd&vscodeBrowserReqId=1765110216769
+[2025-12-07 06:23:38] HTTPS handshake failed
+[2025-12-07 06:23:38] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:38] HTTPS Request: GET /metrics
+[2025-12-07 06:23:38] HTTP Request: GET /metrics
+[2025-12-07 06:23:38] HTTPS handshake failed
+[2025-12-07 06:23:39] HTTPS Request: GET /metrics
+[2025-12-07 06:23:39] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:39] HTTPS Request: GET /metrics
+[2025-12-07 06:23:37] HTTP Request: GET /metrics
+[2025-12-07 06:23:37] HTTPS handshake failed
+[2025-12-07 06:23:38] HTTPS handshake failed
+[2025-12-07 06:23:38] HTTP Request: GET /metrics
+[2025-12-07 06:23:38] HTTPS Request: GET /metrics
+[2025-12-07 06:23:38] HTTP Request: GET /metrics
+[2025-12-07 06:23:38] HTTPS Request: GET /metrics
+[2025-12-07 06:23:38] HTTP Request: GET /metrics
+[2025-12-07 06:23:38] HTTPS handshake failed
+[2025-12-07 06:23:39] HTTP Request: GET /metrics
+[2025-12-07 06:23:39] HTTPS handshake failed
+[2025-12-07 06:23:39] HTTPS Request: GET /metrics
+[2025-12-07 06:23:40] HTTP Request: GET /metrics
+[2025-12-07 06:23:41] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:42] HTTP Request: GET /metrics
+[2025-12-07 06:23:42] HTTP Request: GET /metrics
+[2025-12-07 06:23:42] HTTPS handshake failed
+[2025-12-07 06:23:42] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:42] HTTPS Request: GET /metrics
+[2025-12-07 06:23:42] HTTP Request: GET /metrics
+[2025-12-07 06:23:43] HTTP Request: GET /metrics
+[2025-12-07 06:23:43] HTTPS handshake failed
+[2025-12-07 06:23:43] HTTPS handshake failed
+[2025-12-07 06:23:43] HTTP Request: GET /metrics
+[2025-12-07 06:23:43] HTTPS Request: GET /metrics
+[2025-12-07 06:23:43] HTTPS Request: GET /metrics
+[2025-12-07 06:23:44] HTTPS handshake failed
+[2025-12-07 06:23:44] HTTPS handshake failed
+[2025-12-07 06:23:44] HTTPS Request: GET /metrics
+[2025-12-07 06:23:44] HTTPS Request: GET /metrics
+[2025-12-07 06:23:44] HTTP Request: GET /metrics
+[2025-12-07 06:23:45] HTTPS handshake failed
+[2025-12-07 06:23:45] HTTPS Request: GET /metrics
+[2025-12-07 06:23:47] HTTP Request: GET /metrics
+[2025-12-07 06:23:48] HTTPS handshake failed
+[2025-12-07 06:23:48] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:48] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:49] HTTP Request: GET /metrics
+[2025-12-07 06:23:49] HTTPS Request: GET /metrics
+[2025-12-07 06:23:49] HTTPS handshake failed
+[2025-12-07 06:23:49] HTTPS Request: GET /metrics
+[2025-12-07 06:23:50] HTTPS Request: GET /metrics
+[2025-12-07 06:23:50] HTTPS handshake failed
+[2025-12-07 06:23:50] HTTPS handshake failed
+[2025-12-07 06:23:50] HTTPS Request: GET /metrics
+[2025-12-07 06:23:51] HTTP Request: GET /metrics
+[2025-12-07 06:23:52] HTTP Request: GET /dashboard.html?id=89fafb90-b567-41ad-8caf-5450c1faa3dd&vscodeBrowserReqId=1765110232937
+[2025-12-07 06:23:52] Cache hit: ./www/dashboard.html
+[2025-12-07 06:23:53] HTTP Request: GET /dashboard.js
+[2025-12-07 06:23:53] Cache hit: ./www/dashboard.js
+[2025-12-07 06:23:53] HTTP Request: GET /metrics
+[2025-12-07 06:23:53] HTTPS handshake failed
+[2025-12-07 06:23:53] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:53] HTTP Request: GET /metrics
+[2025-12-07 06:23:53] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:54] HTTP Request: GET /metrics
+[2025-12-07 06:23:54] HTTP Request: GET /metrics
+[2025-12-07 06:23:54] HTTPS Request: GET /metrics
+[2025-12-07 06:23:54] HTTPS handshake failed
+[2025-12-07 06:23:55] HTTPS handshake failed
+[2025-12-07 06:23:55] HTTPS Request: GET /metrics
+[2025-12-07 06:23:55] HTTP Request: GET /metrics
+[2025-12-07 06:23:55] HTTPS Request: GET /metrics
+[2025-12-07 06:23:55] HTTP Request: GET /metrics
+[2025-12-07 06:23:55] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:56] HTTP Request: GET /metrics
+[2025-12-07 06:23:56] HTTPS handshake failed
+[2025-12-07 06:23:56] HTTPS Request: GET /metrics
+[2025-12-07 06:23:56] HTTP Request: GET /metrics
+[2025-12-07 06:23:56] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:56] HTTP Request: GET /metrics
+[2025-12-07 06:23:57] HTTP Request: GET /metrics
+[2025-12-07 06:23:57] HTTP Request: GET /metrics
+[2025-12-07 06:23:58] HTTP Request: GET /metrics
+[2025-12-07 06:23:58] HTTP Request: GET /metrics-ws
+[2025-12-07 06:23:58] HTTP Request: GET /metrics
+[2025-12-07 06:23:58] HTTPS handshake failed
+[2025-12-07 06:23:58] HTTP Request: GET /metrics
+[2025-12-07 06:23:59] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:23:59] HTTP Request: GET /metrics
+[2025-12-07 06:24:00] HTTP Request: GET /metrics
+[2025-12-07 06:24:00] HTTP Request: GET /metrics
+[2025-12-07 06:24:00] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:01] HTTP Request: GET /metrics
+[2025-12-07 06:24:01] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:02] HTTP Request: GET /metrics
+[2025-12-07 06:24:02] HTTP Request: GET /metrics
+[2025-12-07 06:24:03] HTTP Request: GET /metrics
+[2025-12-07 06:24:03] HTTP Request: GET /metrics
+[2025-12-07 06:24:03] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:03] HTTP Request: GET /metrics
+[2025-12-07 06:24:04] HTTP Request: GET /metrics
+[2025-12-07 06:24:04] HTTP Request: GET /metrics
+[2025-12-07 06:24:05] HTTPS handshake failed
+[2025-12-07 06:24:05] HTTP Request: GET /metrics
+[2025-12-07 06:24:05] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:24:05] HTTP Request: GET /metrics
+[2025-12-07 06:24:05] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:06] HTTP Request: GET /metrics
+[2025-12-07 06:24:06] HTTP Request: GET /metrics
+[2025-12-07 06:24:06] HTTP Request: GET /metrics
+[2025-12-07 06:24:07] HTTP Request: GET /metrics
+[2025-12-07 06:24:07] HTTP Request: GET /metrics
+[2025-12-07 06:24:07] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:08] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:08] HTTP Request: GET /metrics
+[2025-12-07 06:24:09] HTTP Request: GET /metrics
+[2025-12-07 06:24:09] HTTP Request: GET /metrics
+[2025-12-07 06:24:08] HTTP Request: GET /metrics
+[2025-12-07 06:24:08] HTTP Request: GET /metrics
+[2025-12-07 06:24:08] HTTP Request: GET /metrics
+[2025-12-07 06:24:08] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:09] HTTP Request: GET /metrics
+[2025-12-07 06:24:09] HTTP Request: GET /metrics
+[2025-12-07 06:24:10] HTTP Request: GET /metrics
+[2025-12-07 06:24:10] HTTP Request: GET /metrics
+[2025-12-07 06:24:10] HTTP Request: GET /metrics
+[2025-12-07 06:24:11] HTTPS handshake failed
+[2025-12-07 06:24:11] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:11] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:24:12] HTTP Request: GET /metrics
+[2025-12-07 06:24:12] HTTP Request: GET /metrics
+[2025-12-07 06:24:12] HTTP Request: GET /metrics
+[2025-12-07 06:24:13] HTTP Request: GET /metrics
+[2025-12-07 06:24:13] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:14] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:14] HTTP Request: GET /metrics
+[2025-12-07 06:24:14] HTTP Request: GET /metrics
+[2025-12-07 06:24:14] HTTP Request: GET /metrics
+[2025-12-07 06:24:15] HTTP Request: GET /metrics
+[2025-12-07 06:24:15] HTTP Request: GET /metrics
+[2025-12-07 06:24:16] HTTP Request: GET /metrics
+[2025-12-07 06:24:16] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:16] HTTP Request: GET /metrics
+[2025-12-07 06:24:17] HTTP Request: GET /metrics
+[2025-12-07 06:24:17] HTTP Request: GET /metrics
+[2025-12-07 06:24:17] HTTPS handshake failed
+[2025-12-07 06:24:17] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:24:18] HTTP Request: GET /metrics
+[2025-12-07 06:24:18] HTTP Request: GET /metrics
+[2025-12-07 06:24:19] HTTP Request: GET /metrics
+[2025-12-07 06:24:19] HTTP Request: GET /metrics
+[2025-12-07 06:24:20] HTTP Request: GET /metrics
+[2025-12-07 06:24:20] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:21] HTTP Request: GET /metrics
+[2025-12-07 06:24:21] HTTP Request: GET /metrics
+[2025-12-07 06:24:21] HTTP Request: GET /metrics
+[2025-12-07 06:24:22] HTTP Request: GET /metrics
+[2025-12-07 06:24:22] HTTP Request: GET /metrics
+[2025-12-07 06:24:22] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:23] HTTP Request: GET /metrics
+[2025-12-07 06:24:23] HTTP Request: GET /metrics
+[2025-12-07 06:24:23] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:23] HTTP Request: GET /metrics
+[2025-12-07 06:24:24] HTTPS handshake failed
+[2025-12-07 06:24:24] HTTP Request: GET /metrics
+[2025-12-07 06:24:24] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:24:24] HTTP Request: GET /metrics
+[2025-12-07 06:24:25] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:25] HTTP Request: GET /metrics
+[2025-12-07 06:24:26] HTTP Request: GET /metrics
+[2025-12-07 06:24:26] HTTP Request: GET /metrics
+[2025-12-07 06:24:26] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:27] HTTP Request: GET /metrics
+[2025-12-07 06:24:27] HTTP Request: GET /metrics
+[2025-12-07 06:24:28] HTTP Request: GET /metrics
+[2025-12-07 06:24:28] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:28] HTTPS handshake failed
+[2025-12-07 06:24:29] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:24:29] HTTP Request: GET /metrics
+[2025-12-07 06:24:29] HTTP Request: GET /metrics
+[2025-12-07 06:24:30] HTTP Request: GET /metrics
+[2025-12-07 06:24:30] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:30] HTTP Request: GET /metrics
+[2025-12-07 06:24:30] HTTP Request: GET /metrics
+[2025-12-07 06:24:32] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:32] HTTP Request: GET /metrics
+[2025-12-07 06:24:32] HTTP Request: GET /metrics
+[2025-12-07 06:24:32] HTTP Request: GET /metrics
+[2025-12-07 06:24:32] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:33] HTTP Request: GET /metrics
+[2025-12-07 06:24:33] HTTP Request: GET /metrics
+[2025-12-07 06:24:33] HTTP Request: GET /metrics
+[2025-12-07 06:24:34] HTTP Request: GET /metrics
+[2025-12-07 06:24:34] HTTPS handshake failed
+[2025-12-07 06:24:34] HTTP Request: GET /metrics
+[2025-12-07 06:24:34] HTTP Request: GET /metrics
+[2025-12-07 06:24:34] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:24:34] HTTP Request: GET /metrics
+[2025-12-07 06:24:35] HTTP Request: GET /metrics
+[2025-12-07 06:24:35] HTTP Request: GET /metrics
+[2025-12-07 06:24:35] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:36] HTTP Request: GET /metrics
+[2025-12-07 06:24:36] HTTP Request: GET /metrics
+[2025-12-07 06:24:36] HTTP Request: GET /metrics
+[2025-12-07 06:24:37] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:37] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:37] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:38] HTTP Request: GET /metrics
+[2025-12-07 06:24:38] HTTP Request: GET /metrics
+[2025-12-07 06:24:38] HTTP Request: GET /metrics
+[2025-12-07 06:24:38] HTTP Request: GET /metrics
+[2025-12-07 06:24:38] HTTP Request: GET /metrics
+[2025-12-07 06:24:39] HTTP Request: GET /metrics
+[2025-12-07 06:24:39] HTTP Request: GET /metrics
+[2025-12-07 06:24:39] HTTP Request: GET /metrics
+[2025-12-07 06:24:39] HTTP Request: GET /metrics
+[2025-12-07 06:24:39] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:38] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:38] HTTP Request: GET /metrics
+[2025-12-07 06:24:39] HTTP Request: GET /metrics
+[2025-12-07 06:24:39] HTTPS handshake failed
+[2025-12-07 06:24:40] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:40] HTTP Request: GET /metrics
+[2025-12-07 06:24:40] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:24:40] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:40] HTTP Request: GET /metrics
+[2025-12-07 06:24:40] HTTP Request: GET /metrics
+[2025-12-07 06:24:41] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:41] HTTP Request: GET /metrics
+[2025-12-07 06:24:41] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:41] HTTP Request: GET /metrics
+[2025-12-07 06:24:41] HTTP Request: GET /metrics
+[2025-12-07 06:24:41] HTTP Request: GET /metrics
+[2025-12-07 06:24:42] HTTP Request: GET /metrics
+[2025-12-07 06:24:42] HTTPS handshake failed
+[2025-12-07 06:24:42] HTTPS handshake failed
+[2025-12-07 06:24:42] HTTPS Request: GET /metrics
+[2025-12-07 06:24:42] HTTP Request: GET /metrics
+[2025-12-07 06:24:42] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:42] HTTP Request: GET /metrics
+[2025-12-07 06:24:42] HTTPS Request: GET /metrics
+[2025-12-07 06:24:42] HTTPS handshake failed
+[2025-12-07 06:24:42] HTTP Request: GET /metrics
+[2025-12-07 06:24:43] HTTP Request: GET /metrics
+[2025-12-07 06:24:43] HTTP Request: GET /metrics
+[2025-12-07 06:24:44] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:44] HTTP Request: GET /metrics
+[2025-12-07 06:24:45] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:45] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:46] HTTP Request: GET /metrics
+[2025-12-07 06:24:46] HTTP Request: GET /metrics
+[2025-12-07 06:24:46] HTTP Request: GET /dashboard.html
+[2025-12-07 06:24:46] Cache hit: ./www/dashboard.html
+[2025-12-07 06:24:47] HTTP Request: GET /dashboard.js
+[2025-12-07 06:24:47] Cache hit: ./www/dashboard.js
+[2025-12-07 06:24:47] HTTP Request: GET /metrics
+[2025-12-07 06:24:47] HTTP Request: GET /metrics
+[2025-12-07 06:24:47] HTTPS handshake failed
+[2025-12-07 06:24:47] HTTP Request: GET /metrics
+[2025-12-07 06:24:47] HTTP Request: GET /metrics
+[2025-12-07 06:24:47] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:24:47] HTTP Request: GET /metrics
+[2025-12-07 06:24:48] HTTP Request: GET /metrics
+[2025-12-07 06:24:48] HTTPS handshake failed
+[2025-12-07 06:24:48] HTTPS handshake failed
+[2025-12-07 06:24:48] HTTPS Request: GET /metrics
+[2025-12-07 06:24:49] HTTPS Request: GET /metrics
+[2025-12-07 06:24:49] HTTPS handshake failed
+[2025-12-07 06:24:49] HTTP Request: GET /metrics
+[2025-12-07 06:24:49] HTTPS handshake failed
+[2025-12-07 06:24:49] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:49] HTTPS handshake failed
+[2025-12-07 06:24:49] HTTPS Request: GET /metrics
+[2025-12-07 06:24:50] HTTPS Request: GET /metrics
+[2025-12-07 06:24:50] HTTPS handshake failed
+[2025-12-07 06:24:50] HTTP Request: GET /metrics
+[2025-12-07 06:24:50] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:50] HTTP Request: GET /metrics
+[2025-12-07 06:24:51] HTTP Request: GET /metrics
+[2025-12-07 06:24:51] HTTP Request: GET /metrics
+[2025-12-07 06:24:51] HTTP Request: GET /metrics
+[2025-12-07 06:24:51] HTTP Request: GET /metrics
+[2025-12-07 06:24:51] HTTP Request: GET /metrics
+[2025-12-07 06:24:52] HTTP Request: GET /metrics
+[2025-12-07 06:24:52] HTTP Request: GET /metrics
+[2025-12-07 06:24:53] HTTP Request: GET /metrics
+[2025-12-07 06:24:53] HTTPS handshake failed
+[2025-12-07 06:24:54] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:24:54] HTTP Request: GET /dashboard.html?id=89fafb90-b567-41ad-8caf-5450c1faa3dd&vscodeBrowserReqId=1765110294807
+[2025-12-07 06:24:54] Cache hit: ./www/dashboard.html
+[2025-12-07 06:24:54] HTTPS handshake failed
+[2025-12-07 06:24:55] HTTP Request: GET /dashboard.js
+[2025-12-07 06:24:55] Cache hit: ./www/dashboard.js
+[2025-12-07 06:24:55] HTTPS handshake failed
+[2025-12-07 06:24:55] HTTP Request: GET /metrics
+[2025-12-07 06:24:55] HTTPS Request: GET /metrics
+[2025-12-07 06:24:55] HTTPS Request: GET /metrics
+[2025-12-07 06:24:55] HTTPS handshake failed
+[2025-12-07 06:24:55] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:56] HTTP Request: GET /metrics
+[2025-12-07 06:24:56] HTTPS handshake failed
+[2025-12-07 06:24:56] HTTPS handshake failed
+[2025-12-07 06:24:56] HTTPS Request: GET /metrics
+[2025-12-07 06:24:56] HTTPS Request: GET /metrics
+[2025-12-07 06:24:56] HTTPS handshake failed
+[2025-12-07 06:24:56] HTTP Request: GET /metrics
+[2025-12-07 06:24:57] HTTP Request: GET /metrics-ws
+[2025-12-07 06:24:57] HTTP Request: GET /metrics
+[2025-12-07 06:24:57] HTTP Request: GET /metrics
+[2025-12-07 06:24:57] HTTP Request: GET /metrics
+[2025-12-07 06:24:57] HTTP Request: GET /metrics
+[2025-12-07 06:24:58] HTTP Request: GET /metrics
+[2025-12-07 06:24:58] HTTP Request: GET /metrics
+[2025-12-07 06:24:58] HTTP Request: GET /metrics
+[2025-12-07 06:24:59] HTTP Request: GET /metrics
+[2025-12-07 06:24:59] HTTPS handshake failed
+[2025-12-07 06:24:59] HTTP Request: GET /metrics
+[2025-12-07 06:25:00] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:25:01] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:01] HTTPS handshake failed
+[2025-12-07 06:25:01] HTTPS handshake failed
+[2025-12-07 06:25:01] HTTPS Request: GET /metrics
+[2025-12-07 06:25:01] HTTPS Request: GET /metrics
+[2025-12-07 06:25:02] HTTPS handshake failed
+[2025-12-07 06:25:02] HTTPS handshake failed
+[2025-12-07 06:25:02] HTTP Request: GET /metrics
+[2025-12-07 06:25:02] HTTP Request: GET /metrics
+[2025-12-07 06:25:02] HTTPS handshake failed
+[2025-12-07 06:25:02] HTTP Request: GET /metrics
+[2025-12-07 06:25:02] HTTPS Request: GET /metrics
+[2025-12-07 06:25:03] HTTPS Request: GET /metrics
+[2025-12-07 06:25:03] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:03] HTTPS handshake failed
+[2025-12-07 06:25:03] HTTP Request: GET /metrics
+[2025-12-07 06:25:03] HTTP Request: GET /metrics
+[2025-12-07 06:25:03] HTTP Request: GET /metrics
+[2025-12-07 06:25:04] HTTP Request: GET /metrics
+[2025-12-07 06:25:04] HTTP Request: GET /metrics
+[2025-12-07 06:25:05] HTTP Request: GET /metrics
+[2025-12-07 06:25:05] HTTPS handshake failed
+[2025-12-07 06:25:05] HTTP Request: GET /metrics
+[2025-12-07 06:25:05] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:25:06] HTTP Request: GET /metrics
+[2025-12-07 06:25:06] HTTPS handshake failed
+[2025-12-07 06:25:06] HTTPS handshake failed
+[2025-12-07 06:25:07] HTTPS Request: GET /metrics
+[2025-12-07 06:25:07] HTTPS Request: GET /metrics
+[2025-12-07 06:25:07] HTTPS handshake failed
+[2025-12-07 06:25:07] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:07] HTTPS handshake failed
+[2025-12-07 06:25:08] HTTP Request: GET /metrics
+[2025-12-07 06:25:08] HTTPS handshake failed
+[2025-12-07 06:25:08] HTTPS Request: GET /metrics
+[2025-12-07 06:25:08] HTTP Request: GET /metrics
+[2025-12-07 06:25:08] HTTPS Request: GET /metrics
+[2025-12-07 06:25:08] HTTPS handshake failed
+[2025-12-07 06:25:08] HTTP Request: GET /metrics
+[2025-12-07 06:25:09] HTTP Request: GET /metrics
+[2025-12-07 06:25:09] HTTP Request: GET /metrics
+[2025-12-07 06:25:09] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:08] HTTP Request: GET /metrics
+[2025-12-07 06:25:09] HTTP Request: GET /metrics
+[2025-12-07 06:25:09] HTTP Request: GET /metrics
+[2025-12-07 06:25:09] HTTP Request: GET /metrics
+[2025-12-07 06:25:09] HTTPS handshake failed
+[2025-12-07 06:25:09] HTTP Request: GET /metrics
+[2025-12-07 06:25:10] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:25:10] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:10] HTTP Request: GET /metrics
+[2025-12-07 06:25:11] HTTPS handshake failed
+[2025-12-07 06:25:11] HTTP Request: GET /metrics
+[2025-12-07 06:25:11] HTTPS handshake failed
+[2025-12-07 06:25:11] HTTPS Request: GET /metrics
+[2025-12-07 06:25:11] HTTP Request: GET /metrics
+[2025-12-07 06:25:11] HTTPS Request: GET /metrics
+[2025-12-07 06:25:11] HTTPS handshake failed
+[2025-12-07 06:25:12] HTTP Request: GET /metrics
+[2025-12-07 06:25:12] HTTPS handshake failed
+[2025-12-07 06:25:12] HTTP Request: GET /metrics
+[2025-12-07 06:25:12] HTTPS handshake failed
+[2025-12-07 06:25:12] HTTPS Request: GET /metrics
+[2025-12-07 06:25:13] HTTPS Request: GET /metrics
+[2025-12-07 06:25:13] HTTPS handshake failed
+[2025-12-07 06:25:13] HTTP Request: GET /metrics
+[2025-12-07 06:25:13] HTTP Request: GET /metrics
+[2025-12-07 06:25:14] HTTP Request: GET /dashboard.html
+[2025-12-07 06:25:14] Cache hit: ./www/dashboard.html
+[2025-12-07 06:25:14] HTTP Request: GET /dashboard.js
+[2025-12-07 06:25:14] Cache hit: ./www/dashboard.js
+[2025-12-07 06:25:14] HTTP Request: GET /metrics
+[2025-12-07 06:25:14] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:16] HTTP Request: GET /metrics
+[2025-12-07 06:25:16] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:17] HTTP Request: GET /metrics
+[2025-12-07 06:25:17] HTTP Request: GET /metrics
+[2025-12-07 06:25:17] HTTP Request: GET /metrics
+[2025-12-07 06:25:19] HTTP Request: GET /metrics
+[2025-12-07 06:25:20] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:21] HTTP Request: GET /metrics
+[2025-12-07 06:25:21] HTTP Request: GET /metrics
+[2025-12-07 06:25:22] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:22] HTTP Request: GET /metrics
+[2025-12-07 06:25:22] HTTP Request: GET /metrics
+[2025-12-07 06:25:23] HTTP Request: GET /metrics
+[2025-12-07 06:25:23] HTTP Request: GET /metrics
+[2025-12-07 06:25:23] HTTP Request: GET /metrics
+[2025-12-07 06:25:24] HTTP Request: GET /metrics
+[2025-12-07 06:25:24] HTTP Request: GET /metrics
+[2025-12-07 06:25:24] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:25] HTTPS handshake failed
+[2025-12-07 06:25:25] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:25:25] HTTP Request: GET /metrics
+[2025-12-07 06:25:26] HTTP Request: GET /metrics
+[2025-12-07 06:25:26] HTTP Request: GET /metrics
+[2025-12-07 06:25:26] HTTP Request: GET /metrics
+[2025-12-07 06:25:27] HTTP Request: GET /metrics
+[2025-12-07 06:25:27] HTTPS handshake failed
+[2025-12-07 06:25:27] HTTPS handshake failed
+[2025-12-07 06:25:27] HTTPS Request: GET /metrics
+[2025-12-07 06:25:27] HTTP Request: GET /metrics
+[2025-12-07 06:25:27] HTTPS Request: GET /metrics
+[2025-12-07 06:25:27] HTTPS handshake failed
+[2025-12-07 06:25:28] HTTPS handshake failed
+[2025-12-07 06:25:28] HTTPS Request: GET /metrics
+[2025-12-07 06:25:28] HTTPS Request: GET /metrics
+[2025-12-07 06:25:28] HTTPS handshake failed
+[2025-12-07 06:25:29] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:30] HTTP Request: GET /metrics
+[2025-12-07 06:25:30] HTTP Request: GET /metrics
+[2025-12-07 06:25:30] HTTP Request: GET /metrics
+[2025-12-07 06:25:30] HTTP Request: GET /metrics
+[2025-12-07 06:25:30] HTTP Request: GET /metrics
+[2025-12-07 06:25:31] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:31] HTTP Request: GET /?id=89fafb90-b567-41ad-8caf-5450c1faa3dd&vscodeBrowserReqId=1765110331042
+[2025-12-07 06:25:32] HTTP Request: GET /metrics
+[2025-12-07 06:25:32] HTTP Request: GET /metrics
+[2025-12-07 06:25:32] HTTP Request: GET /metrics
+[2025-12-07 06:25:32] HTTPS handshake failed
+[2025-12-07 06:25:33] HTTP Request: GET /metrics
+[2025-12-07 06:25:33] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:25:33] HTTP Request: GET /?id=89fafb90-b567-41ad-8caf-5450c1faa3dd&vscodeBrowserReqId=1765110332644
+[2025-12-07 06:25:33] HTTP Request: GET /metrics
+[2025-12-07 06:25:34] HTTP Request: GET /metrics
+[2025-12-07 06:25:34] HTTPS handshake failed
+[2025-12-07 06:25:34] HTTPS handshake failed
+[2025-12-07 06:25:34] HTTPS Request: GET /metrics
+[2025-12-07 06:25:35] HTTPS Request: GET /metrics
+[2025-12-07 06:25:35] HTTPS handshake failed
+[2025-12-07 06:25:35] HTTPS handshake failed
+[2025-12-07 06:25:35] HTTPS handshake failed
+[2025-12-07 06:25:35] HTTPS Request: GET /metrics
+[2025-12-07 06:25:36] HTTPS Request: GET /metrics
+[2025-12-07 06:25:36] HTTPS handshake failed
+[2025-12-07 06:25:36] HTTP Request: GET /metrics
+[2025-12-07 06:25:38] HTTP Request: GET /metrics
+[2025-12-07 06:25:39] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:39] HTTP Request: GET /metrics
+[2025-12-07 06:25:40] HTTP Request: GET /metrics
+[2025-12-07 06:25:38] HTTP Request: GET /metrics
+[2025-12-07 06:25:38] HTTP Request: GET /metrics
+[2025-12-07 06:25:38] HTTP Request: GET /metrics
+[2025-12-07 06:25:39] HTTPS handshake failed
+[2025-12-07 06:25:39] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:25:40] HTTP Request: GET /metrics
+[2025-12-07 06:25:40] HTTPS handshake failed
+[2025-12-07 06:25:41] HTTPS handshake failed
+[2025-12-07 06:25:41] HTTPS Request: GET /metrics
+[2025-12-07 06:25:41] HTTPS Request: GET /metrics
+[2025-12-07 06:25:41] HTTPS handshake failed
+[2025-12-07 06:25:41] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:42] HTTPS handshake failed
+[2025-12-07 06:25:42] HTTPS handshake failed
+[2025-12-07 06:25:42] HTTPS Request: GET /metrics
+[2025-12-07 06:25:42] HTTPS Request: GET /metrics
+[2025-12-07 06:25:42] HTTPS handshake failed
+[2025-12-07 06:25:43] HTTP Request: GET /metrics
+[2025-12-07 06:25:43] HTTP Request: GET /metrics
+[2025-12-07 06:25:43] HTTP Request: GET /metrics
+[2025-12-07 06:25:43] HTTP Request: GET /metrics
+[2025-12-07 06:25:44] HTTP Request: GET /metrics
+[2025-12-07 06:25:44] HTTP Request: GET /metrics
+[2025-12-07 06:25:46] HTTPS handshake failed
+[2025-12-07 06:25:46] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:25:47] HTTP Request: GET /metrics
+[2025-12-07 06:25:49] HTTP Request: GET /metrics
+[2025-12-07 06:25:50] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:51] HTTP Request: GET /metrics
+[2025-12-07 06:25:51] HTTP Request: GET /metrics
+[2025-12-07 06:25:52] HTTP Request: GET /metrics
+[2025-12-07 06:25:52] HTTP Request: GET /metrics
+[2025-12-07 06:25:52] HTTP Request: GET /metrics
+[2025-12-07 06:25:53] HTTP Request: GET /metrics
+[2025-12-07 06:25:54] HTTPS handshake failed
+[2025-12-07 06:25:54] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:25:55] HTTP Request: GET /metrics
+[2025-12-07 06:25:56] HTTP Request: GET /metrics-ws
+[2025-12-07 06:25:56] HTTP Request: GET /metrics
+[2025-12-07 06:25:57] HTTP Request: GET /metrics
+[2025-12-07 06:25:57] HTTP Request: GET /metrics
+[2025-12-07 06:25:58] HTTP Request: GET /metrics
+[2025-12-07 06:25:58] HTTP Request: GET /metrics
+[2025-12-07 06:25:58] HTTP Request: GET /metrics
+[2025-12-07 06:25:59] HTTP Request: GET /metrics
+[2025-12-07 06:25:59] HTTP Request: GET /metrics
+[2025-12-07 06:26:02] HTTP Request: GET /metrics
+[2025-12-07 06:26:02] HTTPS handshake failed
+[2025-12-07 06:26:02] HTTP Request: GET /metrics-ws
+[2025-12-07 06:26:02] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:26:03] HTTP Request: GET /metrics
+[2025-12-07 06:26:03] HTTP Request: GET /metrics
+[2025-12-07 06:26:04] HTTP Request: GET /metrics
+[2025-12-07 06:26:04] HTTP Request: GET /metrics
+[2025-12-07 06:26:04] HTTP Request: GET /metrics
+[2025-12-07 06:26:06] HTTP Request: GET /metrics
+[2025-12-07 06:26:08] HTTPS handshake failed
+[2025-12-07 06:26:08] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:26:08] HTTP Request: GET /metrics
+[2025-12-07 06:26:09] HTTP Request: GET /metrics-ws
+[2025-12-07 06:26:10] HTTP Request: GET /metrics
+[2025-12-07 06:26:08] HTTP Request: GET /metrics
+[2025-12-07 06:26:09] HTTP Request: GET /metrics
+[2025-12-07 06:26:09] HTTP Request: GET /metrics
+[2025-12-07 06:26:09] HTTP Request: GET /metrics
+[2025-12-07 06:26:10] HTTP Request: GET /metrics
+[2025-12-07 06:26:12] HTTPS handshake failed
+[2025-12-07 06:26:12] HTTP Request: GET /metrics-ws
+[2025-12-07 06:26:12] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:26:13] HTTP Request: GET /metrics
+[2025-12-07 06:26:13] HTTP Request: GET /metrics
+[2025-12-07 06:26:13] HTTP Request: GET /metrics
+[2025-12-07 06:26:13] HTTP Request: GET /metrics
+[2025-12-07 06:26:14] HTTP Request: GET /metrics
+[2025-12-07 06:26:14] HTTP Request: GET /metrics
+[2025-12-07 06:26:17] HTTP Request: GET /metrics
+[2025-12-07 06:26:17] HTTP Request: GET /metrics-ws
+[2025-12-07 06:26:18] HTTP Request: GET /metrics
+[2025-12-07 06:26:18] HTTP Request: GET /metrics
+[2025-12-07 06:26:19] HTTP Request: GET /metrics
+[2025-12-07 06:26:19] HTTPS handshake failed
+[2025-12-07 06:26:19] HTTP Request: GET /metrics
+[2025-12-07 06:26:19] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:26:19] HTTP Request: GET /metrics
+[2025-12-07 06:26:21] HTTP Request: GET /metrics
+[2025-12-07 06:26:23] HTTP Request: GET /metrics
+[2025-12-07 06:26:24] HTTPS handshake failed
+[2025-12-07 06:26:24] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:26:25] HTTP Request: GET /metrics-ws
+[2025-12-07 06:26:25] HTTP Request: GET /metrics
+[2025-12-07 06:26:25] HTTP Request: GET /metrics
+[2025-12-07 06:26:26] HTTP Request: GET /metrics
+[2025-12-07 06:26:26] HTTP Request: GET /metrics
+[2025-12-07 06:26:27] HTTP Request: GET /metrics
+[2025-12-07 06:26:27] HTTP Request: GET /metrics
+[2025-12-07 06:26:28] HTTP Request: GET /metrics
+[2025-12-07 06:26:28] HTTP Request: GET /metrics
+[2025-12-07 06:26:29] HTTP Request: GET /metrics
+[2025-12-07 06:26:30] HTTP Request: GET /metrics-ws
+[2025-12-07 06:26:31] HTTP Request: GET /metrics
+[2025-12-07 06:26:31] HTTP Request: GET /metrics
+[2025-12-07 06:26:32] HTTP Request: GET /metrics
+[2025-12-07 06:26:32] HTTPS handshake failed
+[2025-12-07 06:26:32] HTTP Request: GET /metrics
+[2025-12-07 06:26:32] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:26:32] HTTP Request: GET /metrics
+[2025-12-07 06:26:34] HTTP Request: GET /metrics
+[2025-12-07 06:26:36] HTTP Request: GET /metrics-ws
+[2025-12-07 06:26:36] HTTP Request: GET /metrics
+[2025-12-07 06:26:36] HTTP Request: GET /metrics
+[2025-12-07 06:26:36] HTTP Request: GET /metrics
+[2025-12-07 06:26:37] HTTP Request: GET /metrics
+[2025-12-07 06:26:37] HTTP Request: GET /metrics
+[2025-12-07 06:26:38] HTTP Request: GET /metrics
+[2025-12-07 06:26:38] HTTPS handshake failed
+[2025-12-07 06:26:38] HTTP Request: GET /metrics
+[2025-12-07 06:26:39] HTTP Request: GET /metrics
+[2025-12-07 06:26:39] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:26:40] HTTP Request: GET /metrics
+[2025-12-07 06:26:39] HTTP Request: GET /metrics-ws
+[2025-12-07 06:26:40] HTTP Request: GET /metrics
+[2025-12-07 06:26:41] HTTPS handshake failed
+[2025-12-07 06:26:41] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:26:41] HTTP Request: GET /metrics
+[2025-12-07 06:26:42] HTTPS handshake failed
+[2025-12-07 06:26:42] HTTP Request: GET /metrics
+[2025-12-07 06:26:42] HTTPS handshake failed
+[2025-12-07 06:26:42] HTTPS Request: GET /metrics
+[2025-12-07 06:26:42] HTTPS Request: GET /metrics
+[2025-12-07 06:26:42] HTTPS handshake failed
+[2025-12-07 06:26:42] HTTP Request: GET /metrics
+[2025-12-07 06:26:45] HTTP Request: GET /metrics
+[2025-12-07 06:26:47] HTTP Request: GET /metrics
+[2025-12-07 06:26:47] HTTPS handshake failed
+[2025-12-07 06:26:47] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:26:47] HTTP Request: GET /metrics-ws
+[2025-12-07 06:26:49] HTTP Request: GET /metrics
+[2025-12-07 06:26:51] HTTP Request: GET /metrics
+[2025-12-07 06:26:53] HTTP Request: GET /metrics-ws
+[2025-12-07 06:26:53] HTTP Request: GET /metrics
+[2025-12-07 06:26:55] HTTPS handshake failed
+[2025-12-07 06:26:55] HTTP Request: GET /metrics
+[2025-12-07 06:26:55] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:26:58] HTTP Request: GET /metrics
+[2025-12-07 06:26:59] HTTP Request: GET /metrics
+[2025-12-07 06:27:00] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:02] HTTP Request: GET /metrics
+[2025-12-07 06:27:04] HTTP Request: GET /metrics
+[2025-12-07 06:27:04] HTTPS handshake failed
+[2025-12-07 06:27:04] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:27:06] HTTP Request: GET /metrics
+[2025-12-07 06:27:07] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:08] HTTP Request: GET /metrics
+[2025-12-07 06:27:08] HTTP Request: GET /metrics
+[2025-12-07 06:27:09] HTTPS handshake failed
+[2025-12-07 06:27:10] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:27:10] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:10] HTTP Request: GET /metrics
+[2025-12-07 06:27:13] HTTP Request: GET /metrics
+[2025-12-07 06:27:14] HTTP Request: GET /metrics
+[2025-12-07 06:27:15] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:15] HTTPS handshake failed
+[2025-12-07 06:27:16] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:27:17] HTTP Request: GET /metrics
+[2025-12-07 06:27:19] HTTP Request: GET /metrics
+[2025-12-07 06:27:21] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:21] HTTP Request: GET /metrics
+[2025-12-07 06:27:22] HTTPS handshake failed
+[2025-12-07 06:27:23] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:27:23] HTTP Request: GET /metrics
+[2025-12-07 06:27:25] HTTP Request: GET /metrics
+[2025-12-07 06:27:27] HTTP Request: GET /metrics
+[2025-12-07 06:27:28] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:30] HTTP Request: GET /metrics
+[2025-12-07 06:27:30] HTTPS handshake failed
+[2025-12-07 06:27:30] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:27:31] HTTP Request: GET /metrics
+[2025-12-07 06:27:34] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:34] HTTP Request: GET /metrics
+[2025-12-07 06:27:36] HTTP Request: GET /metrics
+[2025-12-07 06:27:38] HTTPS handshake failed
+[2025-12-07 06:27:38] HTTP Request: GET /metrics
+[2025-12-07 06:27:39] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:27:39] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:39] HTTP Request: GET /dashboard.html
+[2025-12-07 06:27:39] Cache hit: ./www/dashboard.html
+[2025-12-07 06:27:40] HTTP Request: GET /dashboard.js
+[2025-12-07 06:27:40] Cache hit: ./www/dashboard.js
+[2025-12-07 06:27:40] HTTP Request: GET /metrics
+[2025-12-07 06:27:40] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:40] HTTP Request: GET /metrics
+[2025-12-07 06:27:39] HTTP Request: GET /metrics
+[2025-12-07 06:27:39] HTTP Request: GET /metrics
+[2025-12-07 06:27:40] HTTP Request: GET /metrics
+[2025-12-07 06:27:40] HTTP Request: GET /metrics
+[2025-12-07 06:27:40] HTTP Request: GET /metrics
+[2025-12-07 06:27:40] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:41] HTTP Request: GET /metrics
+[2025-12-07 06:27:41] HTTP Request: GET /metrics
+[2025-12-07 06:27:42] HTTP Request: GET /metrics
+[2025-12-07 06:27:42] HTTP Request: GET /metrics
+[2025-12-07 06:27:42] HTTP Request: GET /metrics
+[2025-12-07 06:27:43] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:43] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:44] HTTP Request: GET /metrics
+[2025-12-07 06:27:44] HTTPS handshake failed
+[2025-12-07 06:27:44] HTTP Request: GET /metrics
+[2025-12-07 06:27:44] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:27:44] HTTP Request: GET /metrics
+[2025-12-07 06:27:45] HTTP Request: GET /metrics
+[2025-12-07 06:27:45] HTTP Request: GET /metrics
+[2025-12-07 06:27:45] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:46] HTTP Request: GET /metrics
+[2025-12-07 06:27:46] HTTP Request: GET /metrics
+[2025-12-07 06:27:47] HTTP Request: GET /metrics
+[2025-12-07 06:27:47] HTTP Request: GET /metrics
+[2025-12-07 06:27:47] HTTP Request: GET /metrics
+[2025-12-07 06:27:48] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:48] HTTP Request: GET /metrics
+[2025-12-07 06:27:48] HTTP Request: GET /metrics
+[2025-12-07 06:27:49] HTTP Request: GET /metrics
+[2025-12-07 06:27:49] HTTP Request: GET /metrics
+[2025-12-07 06:27:50] HTTP Request: GET /metrics
+[2025-12-07 06:27:50] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:50] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:51] HTTP Request: GET /metrics
+[2025-12-07 06:27:52] HTTP Request: GET /metrics
+[2025-12-07 06:27:52] HTTP Request: GET /metrics
+[2025-12-07 06:27:52] HTTP Request: GET /metrics
+[2025-12-07 06:27:53] HTTP Request: GET /metrics
+[2025-12-07 06:27:53] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:53] HTTPS handshake failed
+[2025-12-07 06:27:53] HTTP Request: GET /metrics
+[2025-12-07 06:27:53] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:27:54] HTTP Request: GET /metrics
+[2025-12-07 06:27:54] HTTP Request: GET /metrics
+[2025-12-07 06:27:55] HTTP Request: GET /metrics
+[2025-12-07 06:27:55] HTTP Request: GET /metrics
+[2025-12-07 06:27:55] HTTP Request: GET /metrics
+[2025-12-07 06:27:55] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:56] HTTP Request: GET /metrics
+[2025-12-07 06:27:56] HTTP Request: GET /metrics
+[2025-12-07 06:27:57] HTTP Request: GET /metrics
+[2025-12-07 06:27:57] HTTP Request: GET /metrics
+[2025-12-07 06:27:57] HTTP Request: GET /metrics
+[2025-12-07 06:27:58] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:59] HTTP Request: GET /metrics-ws
+[2025-12-07 06:27:59] HTTP Request: GET /metrics
+[2025-12-07 06:28:00] HTTP Request: GET /metrics
+[2025-12-07 06:28:00] HTTP Request: GET /metrics
+[2025-12-07 06:28:00] HTTP Request: GET /metrics
+[2025-12-07 06:28:01] HTTP Request: GET /metrics
+[2025-12-07 06:28:01] HTTPS handshake failed
+[2025-12-07 06:28:02] HTTP Request: GET /metrics
+[2025-12-07 06:28:02] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:28:02] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:03] HTTPS handshake failed
+[2025-12-07 06:28:03] HTTPS handshake failed
+[2025-12-07 06:28:03] HTTPS Request: GET /metrics
+[2025-12-07 06:28:03] HTTP Request: GET /metrics
+[2025-12-07 06:28:03] HTTPS Request: GET /metrics
+[2025-12-07 06:28:03] HTTP Request: GET /metrics
+[2025-12-07 06:28:03] HTTPS handshake failed
+[2025-12-07 06:28:04] HTTPS handshake failed
+[2025-12-07 06:28:04] HTTP Request: GET /metrics
+[2025-12-07 06:28:04] HTTPS handshake failed
+[2025-12-07 06:28:04] HTTP Request: GET /metrics
+[2025-12-07 06:28:04] HTTPS Request: GET /metrics
+[2025-12-07 06:28:04] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:04] HTTP Request: GET /metrics
+[2025-12-07 06:28:04] HTTPS Request: GET /metrics
+[2025-12-07 06:28:04] HTTPS handshake failed
+[2025-12-07 06:28:05] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:06] HTTP Request: GET /metrics
+[2025-12-07 06:28:06] HTTP Request: GET /metrics
+[2025-12-07 06:28:06] HTTP Request: GET /metrics
+[2025-12-07 06:28:07] HTTP Request: GET /metrics
+[2025-12-07 06:28:07] HTTP Request: GET /metrics
+[2025-12-07 06:28:08] HTTPS handshake failed
+[2025-12-07 06:28:08] HTTP Request: GET /metrics
+[2025-12-07 06:28:08] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:28:08] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:09] HTTP Request: GET /dashboard.html
+[2025-12-07 06:28:09] Cache hit: ./www/dashboard.html
+[2025-12-07 06:28:09] HTTP Request: GET /metrics
+[2025-12-07 06:28:09] HTTPS handshake failed
+[2025-12-07 06:28:09] HTTP Request: GET /metrics
+[2025-12-07 06:28:10] HTTP Request: GET /dashboard.js
+[2025-12-07 06:28:10] Cache hit: ./www/dashboard.js
+[2025-12-07 06:28:10] HTTP Request: GET /metrics
+[2025-12-07 06:28:10] HTTPS handshake failed
+[2025-12-07 06:28:10] HTTPS Request: GET /metrics
+[2025-12-07 06:28:10] HTTPS Request: GET /metrics
+[2025-12-07 06:28:10] HTTPS handshake failed
+[2025-12-07 06:28:11] HTTP Request: GET /metrics
+[2025-12-07 06:28:11] HTTPS handshake failed
+[2025-12-07 06:28:09] HTTP Request: GET /metrics
+[2025-12-07 06:28:09] HTTP Request: GET /metrics
+[2025-12-07 06:28:09] HTTPS handshake failed
+[2025-12-07 06:28:09] HTTPS Request: GET /metrics
+[2025-12-07 06:28:09] HTTPS Request: GET /metrics
+[2025-12-07 06:28:09] HTTPS handshake failed
+[2025-12-07 06:28:11] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:12] HTTP Request: GET /metrics
+[2025-12-07 06:28:12] HTTP Request: GET /metrics
+[2025-12-07 06:28:12] HTTP Request: GET /metrics
+[2025-12-07 06:28:12] HTTP Request: GET /metrics
+[2025-12-07 06:28:13] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:13] HTTP Request: GET /metrics
+[2025-12-07 06:28:13] HTTP Request: GET /metrics
+[2025-12-07 06:28:15] HTTP Request: GET /metrics
+[2025-12-07 06:28:16] HTTP Request: GET /metrics
+[2025-12-07 06:28:16] HTTPS handshake failed
+[2025-12-07 06:28:16] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:17] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:28:17] HTTP Request: GET /metrics
+[2025-12-07 06:28:17] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:18] HTTP Request: GET /metrics
+[2025-12-07 06:28:18] HTTPS handshake failed
+[2025-12-07 06:28:18] HTTP Request: GET /metrics
+[2025-12-07 06:28:18] HTTPS handshake failed
+[2025-12-07 06:28:18] HTTP Request: GET /metrics
+[2025-12-07 06:28:18] HTTPS Request: GET /metrics
+[2025-12-07 06:28:19] HTTP Request: GET /metrics
+[2025-12-07 06:28:19] HTTPS Request: GET /metrics
+[2025-12-07 06:28:19] HTTPS handshake failed
+[2025-12-07 06:28:19] HTTP Request: GET /metrics
+[2025-12-07 06:28:19] HTTP Request: GET /metrics
+[2025-12-07 06:28:19] HTTPS handshake failed
+[2025-12-07 06:28:19] HTTP Request: GET /metrics
+[2025-12-07 06:28:19] HTTPS handshake failed
+[2025-12-07 06:28:19] HTTP Request: GET /metrics
+[2025-12-07 06:28:19] HTTPS Request: GET /metrics
+[2025-12-07 06:28:20] HTTP Request: GET /metrics
+[2025-12-07 06:28:20] HTTPS Request: GET /metrics
+[2025-12-07 06:28:20] HTTPS handshake failed
+[2025-12-07 06:28:21] HTTP Request: GET /metrics
+[2025-12-07 06:28:21] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:22] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:23] HTTP Request: GET /metrics
+[2025-12-07 06:28:24] HTTP Request: GET /metrics
+[2025-12-07 06:28:24] HTTP Request: GET /metrics
+[2025-12-07 06:28:24] HTTP Request: GET /metrics
+[2025-12-07 06:28:24] HTTP Request: GET /metrics
+[2025-12-07 06:28:25] HTTP Request: GET /metrics
+[2025-12-07 06:28:25] HTTP Request: GET /metrics
+[2025-12-07 06:28:25] HTTPS handshake failed
+[2025-12-07 06:28:26] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:28:26] HTTPS handshake failed
+[2025-12-07 06:28:26] HTTPS handshake failed
+[2025-12-07 06:28:27] HTTPS Request: GET /metrics
+[2025-12-07 06:28:27] HTTPS Request: GET /metrics
+[2025-12-07 06:28:27] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:27] HTTPS handshake failed
+[2025-12-07 06:28:27] HTTPS handshake failed
+[2025-12-07 06:28:27] HTTP Request: GET /metrics
+[2025-12-07 06:28:27] HTTPS Request: GET /metrics
+[2025-12-07 06:28:28] HTTPS Request: GET /metrics
+[2025-12-07 06:28:28] HTTPS handshake failed
+[2025-12-07 06:28:29] HTTP Request: GET /metrics
+[2025-12-07 06:28:29] HTTP Request: GET /metrics
+[2025-12-07 06:28:30] HTTP Request: GET /metrics
+[2025-12-07 06:28:30] HTTP Request: GET /metrics
+[2025-12-07 06:28:30] HTTP Request: GET /metrics
+[2025-12-07 06:28:30] HTTPS handshake failed
+[2025-12-07 06:28:30] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:28:31] HTTPS handshake failed
+[2025-12-07 06:28:31] HTTP Request: GET /metrics
+[2025-12-07 06:28:32] HTTPS handshake failed
+[2025-12-07 06:28:32] HTTPS Request: GET /metrics
+[2025-12-07 06:28:32] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:32] HTTPS Request: GET /metrics
+[2025-12-07 06:28:32] HTTPS handshake failed
+[2025-12-07 06:28:33] HTTPS handshake failed
+[2025-12-07 06:28:33] HTTPS Request: GET /metrics
+[2025-12-07 06:28:33] HTTPS Request: GET /metrics
+[2025-12-07 06:28:33] HTTPS handshake failed
+[2025-12-07 06:28:33] HTTP Request: GET /metrics
+[2025-12-07 06:28:33] HTTP Request: GET /metrics
+[2025-12-07 06:28:34] HTTP Request: GET /metrics
+[2025-12-07 06:28:35] HTTP Request: GET /metrics
+[2025-12-07 06:28:35] HTTP Request: GET /metrics
+[2025-12-07 06:28:36] HTTPS handshake failed
+[2025-12-07 06:28:37] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:28:37] HTTP Request: GET /metrics
+[2025-12-07 06:28:38] HTTPS handshake failed
+[2025-12-07 06:28:38] HTTPS handshake failed
+[2025-12-07 06:28:38] HTTPS Request: GET /metrics
+[2025-12-07 06:28:39] HTTPS Request: GET /metrics
+[2025-12-07 06:28:39] HTTPS handshake failed
+[2025-12-07 06:28:39] HTTPS handshake failed
+[2025-12-07 06:28:39] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:39] HTTPS handshake failed
+[2025-12-07 06:28:39] HTTPS Request: GET /metrics
+[2025-12-07 06:28:40] HTTPS Request: GET /metrics
+[2025-12-07 06:28:40] HTTPS handshake failed
+[2025-12-07 06:28:40] HTTP Request: GET /metrics
+[2025-12-07 06:28:41] HTTP Request: GET /metrics
+[2025-12-07 06:28:41] HTTP Request: GET /metrics
+[2025-12-07 06:28:41] HTTPS handshake failed
+[2025-12-07 06:28:42] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:28:43] HTTP Request: GET /metrics
+[2025-12-07 06:28:43] HTTP Request: GET /metrics
+[2025-12-07 06:28:44] HTTP Request: GET /metrics
+[2025-12-07 06:28:45] HTTPS handshake failed
+[2025-12-07 06:28:45] HTTPS handshake failed
+[2025-12-07 06:28:45] HTTPS Request: GET /metrics
+[2025-12-07 06:28:46] HTTP Request: GET /metrics
+[2025-12-07 06:28:46] HTTPS Request: GET /metrics
+[2025-12-07 06:28:46] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:46] HTTPS handshake failed
+[2025-12-07 06:28:47] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:48] HTTP Request: GET /metrics
+[2025-12-07 06:28:48] HTTP Request: GET /metrics
+[2025-12-07 06:28:48] HTTP Request: GET /metrics
+[2025-12-07 06:28:49] HTTP Request: GET /metrics
+[2025-12-07 06:28:49] HTTPS handshake failed
+[2025-12-07 06:28:49] HTTP Request: GET /metrics
+[2025-12-07 06:28:49] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:28:50] HTTP Request: GET /metrics
+[2025-12-07 06:28:50] HTTPS handshake failed
+[2025-12-07 06:28:50] HTTPS handshake failed
+[2025-12-07 06:28:50] HTTPS Request: GET /metrics
+[2025-12-07 06:28:51] HTTPS Request: GET /metrics
+[2025-12-07 06:28:51] HTTPS handshake failed
+[2025-12-07 06:28:51] HTTPS handshake failed
+[2025-12-07 06:28:51] HTTPS handshake failed
+[2025-12-07 06:28:51] HTTPS Request: GET /metrics
+[2025-12-07 06:28:52] HTTPS Request: GET /metrics
+[2025-12-07 06:28:52] HTTPS handshake failed
+[2025-12-07 06:28:52] HTTP Request: GET /metrics
+[2025-12-07 06:28:54] HTTPS handshake failed
+[2025-12-07 06:28:54] HTTP Request: GET /metrics-ws
+[2025-12-07 06:28:54] HTTP Request: GET /metrics
+[2025-12-07 06:28:54] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:28:54] HTTP Request: GET /metrics
+[2025-12-07 06:28:55] HTTP Request: GET /metrics
+[2025-12-07 06:28:55] HTTP Request: GET /metrics
+[2025-12-07 06:28:55] HTTP Request: GET /metrics
+[2025-12-07 06:28:55] HTTPS handshake failed
+[2025-12-07 06:28:56] HTTPS handshake failed
+[2025-12-07 06:28:56] HTTPS Request: GET /metrics
+[2025-12-07 06:28:56] HTTPS Request: GET /metrics
+[2025-12-07 06:28:56] HTTPS handshake failed
+[2025-12-07 06:28:56] HTTP Request: GET /metrics
+[2025-12-07 06:28:56] HTTP Request: GET /metrics
+[2025-12-07 06:28:56] HTTPS handshake failed
+[2025-12-07 06:28:57] HTTP Request: GET /metrics
+[2025-12-07 06:28:57] HTTPS handshake failed
+[2025-12-07 06:28:57] HTTPS Request: GET /metrics
+[2025-12-07 06:28:57] HTTPS Request: GET /metrics
+[2025-12-07 06:28:57] HTTPS handshake failed
+[2025-12-07 06:28:58] HTTP Request: GET /metrics
+[2025-12-07 06:29:00] HTTP Request: GET /metrics-ws
+[2025-12-07 06:29:01] HTTP Request: GET /metrics
+[2025-12-07 06:29:01] HTTP Request: GET /metrics
+[2025-12-07 06:29:01] HTTP Request: GET /metrics
+[2025-12-07 06:29:01] HTTP Request: GET /metrics
+[2025-12-07 06:29:02] HTTP Request: GET /metrics
+[2025-12-07 06:29:02] HTTPS handshake failed
+[2025-12-07 06:29:02] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:29:03] HTTP Request: GET /metrics
+[2025-12-07 06:29:03] HTTPS handshake failed
+[2025-12-07 06:29:03] HTTPS handshake failed
+[2025-12-07 06:29:03] HTTPS Request: GET /metrics
+[2025-12-07 06:29:03] HTTPS Request: GET /metrics
+[2025-12-07 06:29:04] HTTPS handshake failed
+[2025-12-07 06:29:04] HTTPS handshake failed
+[2025-12-07 06:29:04] HTTPS handshake failed
+[2025-12-07 06:29:04] HTTPS Request: GET /metrics
+[2025-12-07 06:29:05] HTTPS Request: GET /metrics
+[2025-12-07 06:29:05] HTTPS handshake failed
+[2025-12-07 06:29:05] HTTPS handshake failed
+[2025-12-07 06:29:05] HTTP Request: GET /metrics
+[2025-12-07 06:29:05] HTTPS handshake failed
+[2025-12-07 06:29:05] HTTPS Request: GET /metrics
+[2025-12-07 06:29:06] HTTPS Request: GET /metrics
+[2025-12-07 06:29:06] HTTPS handshake failed
+[2025-12-07 06:29:06] HTTP Request: GET /metrics-ws
+[2025-12-07 06:29:06] HTTP Request: GET /metrics
+[2025-12-07 06:29:06] HTTP Request: GET /metrics
+[2025-12-07 06:29:07] HTTP Request: GET /metrics
+[2025-12-07 06:29:07] HTTP Request: GET /metrics
+[2025-12-07 06:29:07] HTTP Request: GET /metrics
+[2025-12-07 06:29:08] HTTP Request: GET /metrics
+[2025-12-07 06:29:08] HTTP Request: GET /metrics
+[2025-12-07 06:29:09] HTTP Request: GET /metrics
+[2025-12-07 06:29:10] HTTPS handshake failed
+[2025-12-07 06:29:10] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:29:09] HTTP Request: GET /metrics
+[2025-12-07 06:29:09] HTTPS handshake failed
+[2025-12-07 06:29:10] HTTPS handshake failed
+[2025-12-07 06:29:10] HTTPS Request: GET /metrics
+[2025-12-07 06:29:10] HTTPS Request: GET /metrics
+[2025-12-07 06:29:10] HTTPS handshake failed
+[2025-12-07 06:29:10] HTTPS handshake failed
+[2025-12-07 06:29:11] HTTPS handshake failed
+[2025-12-07 06:29:11] HTTPS Request: GET /metrics
+[2025-12-07 06:29:11] HTTP Request: GET /metrics-ws
+[2025-12-07 06:29:11] HTTPS Request: GET /metrics
+[2025-12-07 06:29:11] HTTPS handshake failed
+[2025-12-07 06:29:11] HTTP Request: GET /metrics
+[2025-12-07 06:29:11] HTTP Request: GET /metrics
+[2025-12-07 06:29:12] HTTP Request: GET /metrics
+[2025-12-07 06:29:12] HTTP Request: GET /metrics
+[2025-12-07 06:29:13] HTTP Request: GET /metrics
+[2025-12-07 06:29:13] HTTP Request: GET /metrics
+[2025-12-07 06:29:14] HTTP Request: GET /metrics
+[2025-12-07 06:29:14] HTTP Request: GET /metrics
+[2025-12-07 06:29:15] HTTP Request: GET /metrics
+[2025-12-07 06:29:17] HTTPS handshake failed
+[2025-12-07 06:29:17] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:29:17] HTTP Request: GET /metrics-ws
+[2025-12-07 06:29:18] HTTPS handshake failed
+[2025-12-07 06:29:18] HTTP Request: GET /metrics
+[2025-12-07 06:29:18] HTTP Request: GET /metrics
+[2025-12-07 06:29:18] HTTPS handshake failed
+[2025-12-07 06:29:18] HTTP Request: GET /metrics
+[2025-12-07 06:29:18] HTTPS Request: GET /metrics
+[2025-12-07 06:29:19] HTTPS Request: GET /metrics
+[2025-12-07 06:29:19] HTTPS handshake failed
+[2025-12-07 06:29:19] HTTP Request: GET /metrics
+[2025-12-07 06:29:19] HTTP Request: GET /metrics
+[2025-12-07 06:29:19] HTTPS handshake failed
+[2025-12-07 06:29:19] HTTPS handshake failed
+[2025-12-07 06:29:19] HTTPS Request: GET /metrics
+[2025-12-07 06:29:20] HTTPS Request: GET /metrics
+[2025-12-07 06:29:20] HTTPS handshake failed
+[2025-12-07 06:29:20] HTTP Request: GET /metrics
+[2025-12-07 06:29:20] HTTP Request: GET /metrics
+[2025-12-07 06:29:20] HTTP Request: GET /metrics
+[2025-12-07 06:29:22] HTTP Request: GET /metrics
+[2025-12-07 06:29:22] HTTPS handshake failed
+[2025-12-07 06:29:22] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:29:23] HTTP Request: GET /metrics-ws
+[2025-12-07 06:29:23] HTTPS handshake failed
+[2025-12-07 06:29:24] HTTPS handshake failed
+[2025-12-07 06:29:24] HTTPS Request: GET /metrics
+[2025-12-07 06:29:24] HTTPS Request: GET /metrics
+[2025-12-07 06:29:24] HTTPS handshake failed
+[2025-12-07 06:29:24] HTTPS handshake failed
+[2025-12-07 06:29:24] HTTP Request: GET /metrics
+[2025-12-07 06:29:25] HTTP Request: GET /metrics
+[2025-12-07 06:29:25] HTTPS handshake failed
+[2025-12-07 06:29:25] HTTP Request: GET /metrics
+[2025-12-07 06:29:25] HTTPS Request: GET /metrics
+[2025-12-07 06:29:25] HTTPS Request: GET /metrics
+[2025-12-07 06:29:25] HTTPS handshake failed
+[2025-12-07 06:29:25] HTTP Request: GET /metrics
+[2025-12-07 06:29:25] HTTP Request: GET /metrics
+[2025-12-07 06:29:26] HTTP Request: GET /metrics
+[2025-12-07 06:29:27] HTTPS handshake failed
+[2025-12-07 06:29:28] HTTP Request: GET /metrics-ws
+[2025-12-07 06:29:28] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:29:29] HTTP Request: GET /metrics
+[2025-12-07 06:29:29] HTTPS handshake failed
+[2025-12-07 06:29:29] HTTP Request: GET /metrics
+[2025-12-07 06:29:29] HTTPS handshake failed
+[2025-12-07 06:29:29] HTTP Request: GET /metrics
+[2025-12-07 06:29:29] HTTPS Request: GET /metrics
+[2025-12-07 06:29:29] HTTPS Request: GET /metrics
+[2025-12-07 06:29:29] HTTPS handshake failed
+[2025-12-07 06:29:29] HTTP Request: GET /metrics
+[2025-12-07 06:29:30] HTTP Request: GET /metrics
+[2025-12-07 06:29:30] HTTPS handshake failed
+[2025-12-07 06:29:30] HTTPS handshake failed
+[2025-12-07 06:29:30] HTTPS Request: GET /metrics
+[2025-12-07 06:29:30] HTTPS Request: GET /metrics
+[2025-12-07 06:29:30] HTTPS handshake failed
+[2025-12-07 06:29:30] HTTP Request: GET /metrics
+[2025-12-07 06:29:33] HTTPS handshake failed
+[2025-12-07 06:29:33] HTTP Request: GET /metrics
+[2025-12-07 06:29:33] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:29:34] HTTPS handshake failed
+[2025-12-07 06:29:34] HTTPS handshake failed
+[2025-12-07 06:29:34] HTTPS Request: GET /metrics
+[2025-12-07 06:29:35] HTTPS Request: GET /metrics
+[2025-12-07 06:29:35] HTTPS handshake failed
+[2025-12-07 06:29:35] HTTP Request: GET /metrics
+[2025-12-07 06:29:35] HTTPS handshake failed
+[2025-12-07 06:29:35] HTTPS handshake failed
+[2025-12-07 06:29:35] HTTPS Request: GET /metrics
+[2025-12-07 06:29:36] HTTP Request: GET /metrics-ws
+[2025-12-07 06:29:36] HTTPS Request: GET /metrics
+[2025-12-07 06:29:36] HTTPS handshake failed
+[2025-12-07 06:29:36] HTTP Request: GET /metrics
+[2025-12-07 06:29:36] HTTP Request: GET /metrics
+[2025-12-07 06:29:37] HTTP Request: GET /metrics
+[2025-12-07 06:29:37] HTTP Request: GET /metrics
+[2025-12-07 06:29:37] HTTP Request: GET /metrics
+[2025-12-07 06:29:38] HTTP Request: GET /metrics
+[2025-12-07 06:29:38] HTTP Request: GET /metrics
+[2025-12-07 06:29:39] HTTP Request: GET /metrics
+[2025-12-07 06:29:40] HTTPS handshake failed
+[2025-12-07 06:29:40] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:29:41] HTTP Request: GET /metrics-ws
+[2025-12-07 06:29:39] HTTP Request: GET /metrics
+[2025-12-07 06:29:39] HTTPS handshake failed
+[2025-12-07 06:29:40] HTTP Request: GET /metrics
+[2025-12-07 06:29:40] HTTPS handshake failed
+[2025-12-07 06:29:40] HTTP Request: GET /metrics
+[2025-12-07 06:29:40] HTTPS Request: GET /metrics
+[2025-12-07 06:29:40] HTTPS Request: GET /metrics
+[2025-12-07 06:29:40] HTTPS handshake failed
+[2025-12-07 06:29:40] HTTP Request: GET /metrics
+[2025-12-07 06:29:40] HTTP Request: GET /metrics
+[2025-12-07 06:29:40] HTTPS handshake failed
+[2025-12-07 06:29:41] HTTPS handshake failed
+[2025-12-07 06:29:41] HTTPS Request: GET /metrics
+[2025-12-07 06:29:41] HTTPS Request: GET /metrics
+[2025-12-07 06:29:41] HTTPS handshake failed
+[2025-12-07 06:29:41] HTTP Request: GET /metrics
+[2025-12-07 06:29:41] HTTP Request: GET /metrics
+[2025-12-07 06:29:42] HTTP Request: GET /metrics
+[2025-12-07 06:29:43] HTTP Request: GET /metrics
+[2025-12-07 06:29:45] HTTPS handshake failed
+[2025-12-07 06:29:45] HTTP Request: GET /metrics-ws
+[2025-12-07 06:29:46] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:29:46] HTTP Request: GET /metrics
+[2025-12-07 06:29:46] HTTP Request: GET /metrics
+[2025-12-07 06:29:46] HTTP Request: GET /metrics
+[2025-12-07 06:29:48] HTTP Request: GET /metrics
+[2025-12-07 06:29:50] HTTP Request: GET /metrics
+[2025-12-07 06:29:51] HTTP Request: GET /metrics-ws
+[2025-12-07 06:29:52] HTTP Request: GET /metrics
+[2025-12-07 06:29:52] HTTPS handshake failed
+[2025-12-07 06:29:52] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:29:54] HTTP Request: GET /metrics
+[2025-12-07 06:29:56] HTTP Request: GET /metrics
+[2025-12-07 06:29:59] HTTP Request: GET /metrics
+[2025-12-07 06:29:59] HTTP Request: GET /metrics-ws
+[2025-12-07 06:30:00] HTTP Request: GET /metrics
+[2025-12-07 06:30:00] HTTPS handshake failed
+[2025-12-07 06:30:01] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:30:03] HTTP Request: GET /metrics
+[2025-12-07 06:30:05] HTTP Request: GET /metrics
+[2025-12-07 06:30:06] HTTP Request: GET /metrics-ws
+[2025-12-07 06:30:07] HTTP Request: GET /metrics
+[2025-12-07 06:30:09] HTTP Request: GET /metrics
+[2025-12-07 06:30:09] HTTPS handshake failed
+[2025-12-07 06:30:09] HTTPS Request: GET /metrics-ws
+[2025-12-07 06:30:09] HTTP Request: GET /metrics
+[2025-12-07 06:30:11] HTTP Request: GET /metrics
+[2025-12-07 06:30:11] HTTP Request: GET /metrics-ws
